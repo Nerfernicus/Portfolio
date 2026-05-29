@@ -60,17 +60,15 @@ export const EDUCATION = [
   { id: 4, school: 'Lawang Bato Elementary School',       detail: 'Elementary School',  period: '2011 – 2017', icon: 'pencil' },
 ]
 
-export const GALLERY = [
+export const PROJECTS = [
   {
     id: 1,
-    category: 'Canva Training',
-    images: [
-      { src: '/assets/Canva 1.jpeg', alt: 'Canva Work 1' },
-      { src: '/assets/Canva 2.jpg',  alt: 'Canva Work 2' },
-      { src: '/assets/Canva 3.jpg',  alt: 'Canva Work 3' },
-      { src: '/assets/Canva 4.jpg',  alt: 'Canva Work 4' },
-      { src: '/assets/Canva 5.jpg',  alt: 'Canva Work 5' },
-    ],
+    image: '/projects/scia-admin.png',   // put your screenshot in public/projects/
+    name: 'SCIA Admin Platform',
+    tech: ['React', 'TypeScript', 'Firebase', 'NativeWind'],
+    description: 'A cross-platform admin dashboard for the Office of Senior Citizens Affairs (OSCA), featuring real-time SOS alerts, digital ID management, user verification, and announcement broadcasting.',
+    repo: 'https://github.com/YOUR_USERNAME/YOUR_REPO',
+    live: 'https://your-live-link.com',   // or an APK/download link
   },
 ]
 

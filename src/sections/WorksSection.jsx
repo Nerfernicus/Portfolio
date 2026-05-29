@@ -1,10 +1,8 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
-import { GALLERY } from '../data/portfolio'
+import { PROJECTS } from '../data/portfolio'
 import styles from './WorksSection.module.css'
 
-/* ── Inlined: SectionHeader ─────────────────────────────── */
-/* Styles live in global.css (.section-header, .section-eyebrow, etc.) */
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
     <div className="section-header reveal">
@@ -24,117 +22,82 @@ function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   )
 }
 
-/* ── Inlined: ImageModal ─────────────────────────────────── */
-/* Styles live in WorksSection.module.css (.modalOverlay, .modalCloseBtn, etc.) */
-function ImageModal({ image, onClose }) {
-  useEffect(() => {
-    if (!image) return
-    const handler = (e) => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', handler)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', handler)
-      document.body.style.overflow = ''
-    }
-  }, [image, onClose])
-
-  if (!image) return null
-
+function ProjectCard({ project, index }) {
   return (
     <div
-      className={styles.modalOverlay}
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Image: ${image.alt}`}
+      className={`${styles.card} reveal`}
+      style={{ transitionDelay: `${(index % 3) * 0.1}s` }}
     >
-      <button className={styles.modalCloseBtn} onClick={onClose} aria-label="Close image">
-        <span>✕</span>
-      </button>
-      <div className={styles.modalBody} onClick={(e) => e.stopPropagation()}>
-        <img src={image.src} alt={image.alt} className={styles.modalImg} />
-        <p className={styles.modalCaption}>{image.alt}</p>
+      <div className={styles.imageWrap}>
+        <img
+          src={project.image}
+          alt={project.name}
+          className={styles.cardImg}
+          loading="lazy"
+        />
       </div>
-    </div>
-  )
-}
 
-/* ── Gallery Item ─────────────────────────────────────────── */
-function GalleryItem({ img, index, onClick }) {
-  return (
-    <button
-      className={`${styles.item} reveal`}
-      style={{ transitionDelay: `${(index % 4) * 0.08}s` }}
-      onClick={() => onClick(img)}
-      aria-label={`View ${img.alt}`}
-    >
-      <img
-        src={img.src}
-        alt={img.alt}
-        className={styles.itemImg}
-        loading="lazy"
-        onError={(e) => {
-          e.target.parentElement.style.background = 'var(--bg-elevated)'
-          e.target.style.display = 'none'
-        }}
-      />
-      <div className={styles.itemOverlay}>
-        <div className={styles.zoomCircle}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
-          </svg>
+      <div className={styles.cardBody}>
+        <h3 className={styles.cardName}>{project.name}</h3>
+
+        <div className={styles.techList}>
+          {project.tech.map((t) => (
+            <span key={t} className={styles.techBadge}>{t}</span>
+          ))}
         </div>
-        <p className={styles.itemCaption}>{img.alt}</p>
-      </div>
-    </button>
-  )
-}
 
-/* ── Category Block ──────────────────────────────────────── */
-function CategoryBlock({ category, images, onSelect }) {
-  return (
-    <div className={styles.categoryBlock}>
-      <div className={`${styles.categoryHeader} reveal`}>
-        <h3 className={styles.categoryTitle}>{category}</h3>
-        <span className={styles.categoryCount}>{images.length} works</span>
-      </div>
-      <div className={styles.grid}>
-        {images.map((img, i) => (
-          <GalleryItem key={img.src} img={img} index={i} onClick={onSelect} />
-        ))}
+        <p className={styles.cardDesc}>{project.description}</p>
+
+        <div className={styles.cardActions}>
+          
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.btn} ${styles.btnOutline}`}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            Repo
+          </a>
+          
+             href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.btn} ${styles.btnPrimary}`}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            View
+          </a>
+        </div>
       </div>
     </div>
   )
 }
 
-/* ── Section ─────────────────────────────────────────────── */
 export default function WorksSection() {
   const ref = useScrollReveal()
-  const [selected, setSelected] = useState(null)
-  const closeModal = useCallback(() => setSelected(null), [])
 
   return (
     <section id="works" className={styles.section} ref={ref}>
       <div className="container">
         <SectionHeader
           eyebrow="My Portfolio"
-          title="Selected"
-          highlight="Works"
-          subtitle="A collection of projects and training outputs showcasing my skills and creativity."
+          title="Featured"
+          highlight="Projects"
+          subtitle="A collection of projects showcasing my skills and experience."
         />
 
-        {GALLERY.map(({ id, category, images }) => (
-          <CategoryBlock
-            key={id}
-            category={category}
-            images={images}
-            onSelect={setSelected}
-          />
-        ))}
+        <div className={styles.grid}>
+          {PROJECTS.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </div>
       </div>
-
-      <ImageModal image={selected} onClose={closeModal} />
     </section>
   )
 }
