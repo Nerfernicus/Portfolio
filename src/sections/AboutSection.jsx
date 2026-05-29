@@ -43,7 +43,7 @@ export default function AboutSection() {
           <div className={styles.leftCol}>
             <div className={`${styles.bioCard} reveal reveal-delay-1`}>
               <p className={styles.bioEyebrow}>My Story</p>
-              {PERSONAL.bio.map((p, i) => (
+              {PERSONAL.aboutBio.map((p, i) => (
                 <p key={i} className={styles.bioPara}>{p}</p>
               ))}
             </div>

@@ -8,7 +8,9 @@ export const PERSONAL = {
   tagline: 'ASPIRING FRONTEND DEV · PROJECT MANAGER',
   bio: [
     'Dedicated to building intuitive, high-performing web interfaces and translating creative concepts into pixel-perfect, interactive experiences, while organizing workflows to bring digital projects to life successfully.',
-    'With every game I play, I see the possibility of creating experiences that are both engaging and meaningful. My passion for technology and gaming continues to fuel my ambitions in the world of development.',
+  ],
+  aboutBio: [
+    'Pursuing my BS in Information Technology at Pamantasan ng Lungsod ng Valenzuela, I bridge technical execution and polished digital products. Inspired by gaming, I bring a strategic, user-centric mindset to both code and collaboration. As a Project Manager, I lead teams, streamline workflows, and drive projects from conception to launch.',
   ],
   profileImg: '/assets/Profile Img.jpg',
   introVideo: '/assets/IntroVid.mp4',
@@ -63,7 +65,7 @@ export const EDUCATION = [
 export const PROJECTS = [
   {
     id: 1,
-    image: '/projects/Scia.png',
+    image: '/projects/scia.png',
     name: 'SCIA Admin Platform',
     tech: ['React', 'TypeScript', 'Firebase', 'NativeWind'],
     description: 'A role-based web command center bridging OSCA and local Barangays. This secure digital hub equips OSCA with seamless user and ID management tools, while empowering Barangays to coordinate health services and monitor real-time SOS alerts — all connected through a shared community broadcasting system.',
