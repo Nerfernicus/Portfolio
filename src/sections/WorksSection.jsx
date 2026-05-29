@@ -49,7 +49,7 @@ function ProjectCard({ project, index }) {
         <p className={styles.cardDesc}>{project.description}</p>
 
         <div className={styles.cardActions}>
-          
+          <a
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
@@ -60,8 +60,8 @@ function ProjectCard({ project, index }) {
             </svg>
             Repo
           </a>
-          
-             href={project.live}
+          <a
+            href={project.live}
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles.btn} ${styles.btnPrimary}`}
