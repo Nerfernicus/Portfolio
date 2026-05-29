@@ -63,12 +63,30 @@ export const EDUCATION = [
 export const PROJECTS = [
   {
     id: 1,
-    image: '/projects/scia-admin.png',   // put your screenshot in public/projects/
+    image: '/projects/Scia.png',   // put your screenshot in public/projects/
     name: 'SCIA Admin Platform',
     tech: ['React', 'TypeScript', 'Firebase', 'NativeWind'],
-    description: 'A cross-platform admin dashboard for the Office of Senior Citizens Affairs (OSCA), featuring real-time SOS alerts, digital ID management, user verification, and announcement broadcasting.',
-    repo: 'https://github.com/YOUR_USERNAME/YOUR_REPO',
-    live: 'https://your-live-link.com',   // or an APK/download link
+    description: 'A role-based web command center bridging OSCA and local Barangays. This secure digital hub equips OSCA with seamless user and ID management tools, while empowering Barangays to coordinate health services and monitor real-time SOS alerts, all connected by a shared community broadcasting system.',
+    repo: 'https://github.com/Nerfernicus/SCIA_Admin_Firebase',
+    live: 'https://www.scia-osca.site/',   // or an APK/download link
+  },
+  {
+    id: 2,
+    image: '/projects/bulakenyos.png',   // put your screenshot in public/projects/
+    name: 'Bulakenyos Ordering System',
+    tech: ['HTML5', 'CSS', 'PHP', 'Vercel', 'JavaScript'],
+    description: 'Bulakenyos is a responsive, single-page restaurant web application built with React. It provides customers with an interactive digital menu, multi-branch location details with embedded maps, and direct links to delivery platforms like GrabFood and Foodpanda. The platform allows users to easily browse authentic Filipino dishes, view branch hours in Valenzuela and Caloocan, and submit inquiries through a seamless contact form.',
+    repo: 'https://github.com/jbio9090/BulakenyosWebsite',
+    live: 'https://bulakenyos.page.gd/',   // or an APK/download link
+  },
+  {
+    id: 3,
+    image: '/projects/classrecord.png',   // put your screenshot in public/projects/
+    name: 'Class Record System',
+    tech: ['React', 'CSS', 'Appwrite', 'Vercel'],
+    description: 'Class Record is a role-based academic platform where administrators maintain complete control over the entire campus ecosystem. Within the system, educators are equipped to manage their specific students, update grades, and track daily attendance. To keep the experience seamless, the student portal is designed for pure simplicity, allowing them to quickly input their attendance and focus on learning.',
+    repo: 'https://github.com/Nerfernicus/Class_Record',
+    live: 'https://class-records.vercel.app/',   // or an APK/download link
   },
 ]
 
