@@ -1,5 +1,5 @@
 // CHANGE BRAND — update this to your site/brand name
-export const BRAND_NAME = '~El Dev'
+export const BRAND_NAME = '~El Builds'
 
 
 export const PERSONAL = {
