@@ -9,11 +9,11 @@
 }
 
 .header.scrolled {
-  background: rgba(5, 13, 28, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 1px 0 rgba(59, 130, 246, 0.12),
-              0 8px 32px rgba(0,0,0,0.4);
+  background: rgba(4, 11, 24, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgba(194, 98, 10, 0.15),
+              0 8px 32px rgba(0,0,0,0.5);
   padding: 12px 0;
 }
 
@@ -35,14 +35,14 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--blue-vivid);
-  box-shadow: 0 0 12px var(--blue-vivid);
+  background: var(--amber-mid);
+  box-shadow: 0 0 12px var(--amber-mid);
   animation: pulse 2.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 8px var(--blue-vivid); }
-  50%       { box-shadow: 0 0 20px var(--blue-bright), 0 0 40px var(--blue-glow); }
+  0%, 100% { box-shadow: 0 0 8px var(--amber-mid); }
+  50%       { box-shadow: 0 0 20px var(--amber-gold), 0 0 40px var(--amber-glow); }
 }
 
 .brandName {
@@ -78,7 +78,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, var(--blue-vivid), var(--blue-light));
+  background: linear-gradient(90deg, var(--amber), var(--amber-gold));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -90,7 +90,7 @@
 }
 
 .linkActive {
-  color: var(--blue-light);
+  color: var(--text-primary);
 }
 
 /* ── CTA Button ────────────────────────────────────────── */
@@ -109,7 +109,7 @@
 
 .ctaBtn:hover {
   background: var(--blue-bright);
-  box-shadow: 0 0 20px var(--blue-glow);
+  box-shadow: 0 0 24px var(--blue-glow);
   transform: translateY(-1px);
 }
 
@@ -140,7 +140,7 @@
   display: none;
   flex-direction: column;
   padding: 20px 24px 28px;
-  background: rgba(9, 20, 37, 0.97);
+  background: rgba(4, 11, 24, 0.97);
   backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
   transform: translateY(-10px);
@@ -165,7 +165,7 @@
 }
 
 .drawerLink:hover, .drawerLinkActive {
-  color: var(--blue-light);
+  color: var(--amber-gold);
   padding-left: 6px;
 }
 
@@ -185,4 +185,45 @@
   .nav, .ctaBtn { display: none; }
   .hamburger    { display: flex; }
   .drawer       { display: flex; }
+}
+
+/* ── CV Button ─────────────────────────────────────────── */
+.cvBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber-gold);
+  border: 1.5px solid var(--amber-mid);
+  background: rgba(194, 98, 10, 0.08);
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.cvBtn:hover {
+  background: rgba(194, 98, 10, 0.18);
+  border-color: var(--amber-gold);
+  color: #fff;
+}
+
+.drawerCv {
+  padding: 14px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--amber-gold);
+  border-bottom: 1px solid var(--border);
+  transition: color var(--transition), padding-left var(--transition);
+}
+
+.drawerCv:hover {
+  color: var(--amber-gold);
+  padding-left: 6px;
+}
+
+@media (max-width: 768px) {
+  .cvBtn { display: none; }
 }

@@ -3,7 +3,7 @@
    ════════════════════════════════════════════════════ */
 
 .section {
-  padding: 60px 0 100px;
+  padding: 52px 0 88px;
   scroll-margin-top: 0;
   position: relative;
   background: var(--bg-surface);
@@ -15,15 +15,16 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+  background: linear-gradient(90deg, transparent, var(--amber-mid), transparent);
+  opacity: 0.4;
 }
 
 .circuitBg {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 100%);
   pointer-events: none;
@@ -33,7 +34,7 @@
 .categoriesWrap {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 /* ── Category row ─────────────────────────────────── */
@@ -41,15 +42,15 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
+  padding: 28px 32px;
   transition:
     border-color var(--transition),
     box-shadow var(--transition);
 }
 
 .categoryRow:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.10);
+  border-color: rgba(194, 98, 10, 0.3);
+  box-shadow: 0 4px 24px rgba(194, 98, 10, 0.06);
 }
 
 /* ── Category label strip ─────────────────────────── */
@@ -57,7 +58,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .categoryIcon {
@@ -69,33 +70,33 @@
   border-radius: 7px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  color: var(--text-secondary);
+  color: var(--amber-mid);
   flex-shrink: 0;
 }
 
 .categoryTitle {
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   color: var(--text-secondary);
 }
 
 .categoryCount {
   margin-left: auto;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  color: var(--amber-mid);
+  background: rgba(194, 98, 10, 0.08);
+  border: 1px solid rgba(194, 98, 10, 0.2);
   border-radius: 99px;
-  padding: 2px 9px;
+  padding: 2px 10px;
 }
 
 /* ── Chips grid (wrapping row) ────────────────────── */
 .chipsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
   gap: 10px;
 }
 
@@ -138,12 +139,12 @@
 }
 
 .chip:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.14);
+  border-color: rgba(194, 98, 10, 0.35);
+  box-shadow: 0 4px 16px rgba(194, 98, 10, 0.08);
 }
 
 .chip:hover::before {
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 /* ── Chip icon ────────────────────────────────────── */
@@ -187,14 +188,14 @@
   white-space: nowrap;
 }
 
-/* ── Mini proficiency bar at bottom of chip ──────── */
+/* ── Mini proficiency bar ─────────────────────────── */
 .chipBar {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.04);
 }
 
 .chipFill {
@@ -223,25 +224,12 @@
 
 /* ── Responsive ───────────────────────────────────── */
 @media (max-width: 768px) {
-  .categoryRow {
-    padding: 18px 16px;
-  }
-
-  .chipsGrid {
-    gap: 8px;
-  }
-
-  .chip {
-    padding: 7px 12px 7px 8px;
-  }
-
-  .chipName {
-    font-size: 0.75rem;
-  }
+  .categoryRow { padding: 20px 18px; }
+  .chipsGrid   { gap: 8px; }
+  .chip        { padding: 7px 12px 7px 8px; }
+  .chipName    { font-size: 0.75rem; }
 }
 
 @media (max-width: 480px) {
-  .chipsGrid {
-    gap: 6px;
-  }
+  .chipsGrid { gap: 6px; }
 }

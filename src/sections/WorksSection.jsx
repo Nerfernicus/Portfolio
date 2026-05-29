@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
 import { PROJECTS } from '../data/portfolio'
 import styles from './WorksSection.module.css'
@@ -23,6 +23,13 @@ function SectionHeader({ eyebrow, title, highlight, subtitle }) {
 }
 
 function ProjectCard({ project, index }) {
+  const [expanded, setExpanded] = useState(false)
+
+  // First sentence only
+  const firstSentence = project.description.match(/^[^.!?]*[.!?]/)
+  const preview = firstSentence ? firstSentence[0] : project.description
+  const hasMore = project.description.length > preview.length
+
   return (
     <div
       className={`${styles.card} reveal`}
@@ -46,7 +53,19 @@ function ProjectCard({ project, index }) {
           ))}
         </div>
 
-        <p className={styles.cardDesc}>{project.description}</p>
+        <div className={styles.descWrap}>
+          <p className={styles.cardDesc}>
+            {expanded ? project.description : preview}
+          </p>
+          {hasMore && (
+            <button
+              className={styles.toggleBtn}
+              onClick={() => setExpanded(v => !v)}
+            >
+              {expanded ? 'See less ↑' : 'See more ↓'}
+            </button>
+          )}
+        </div>
 
         <div className={styles.cardActions}>
           <a

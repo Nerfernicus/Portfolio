@@ -1,6 +1,7 @@
 import React from 'react'
 import Navbar from './components/Navbar'
 import HeroSection from './sections/HeroSection'
+import AboutSection from './sections/AboutSection'
 import TechStackSection from './sections/TechStackSection'
 import WorksSection from './sections/WorksSection'
 import ContactSection from './sections/ContactSection'
@@ -13,6 +14,7 @@ export default function App() {
       <Navbar />
       <main>
         <HeroSection />
+        <AboutSection />
         <TechStackSection />
         <WorksSection />
         <ContactSection />

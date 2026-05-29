@@ -1,5 +1,5 @@
 .section {
-  padding: 120px 0;
+  padding: 80px 0 80px;
   position: relative;
   overflow: hidden;
 }
@@ -7,136 +7,155 @@
 .section::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+  background: linear-gradient(90deg, transparent, var(--amber-mid), transparent);
+  opacity: 0.5;
 }
 
+.section::after {
+  content: '';
+  position: absolute;
+  top: 20%; right: -200px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 98, 10, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Split-screen grid ───────────────────────────────────── */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 56px;
   align-items: start;
 }
 
-/* ── Left ────────────────────────────────────────────────── */
-.leftCol { display: flex; flex-direction: column; gap: 32px; }
+/* ── Left col ────────────────────────────────────────────── */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 
 .bioCard {
   background: var(--bg-card);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--amber-mid);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bioCard::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(194, 98, 10, 0.07) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .bioEyebrow {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 16px;
+  color: var(--amber-mid);
+  margin-bottom: 18px;
 }
 
 .bioPara {
   font-size: 0.95rem;
   color: var(--text-secondary);
-  line-height: 1.85;
-  margin-bottom: 14px;
+  line-height: 1.9;
+  margin-bottom: 16px;
 }
-
 .bioPara:last-child { margin-bottom: 0; }
 
-.skillsWrap { display: flex; flex-direction: column; gap: 16px; }
-
-.subsectionLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding-left: 2px;
-}
-
-.skillsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 14px;
-}
-
-/* ── Right ───────────────────────────────────────────────── */
-.rightCol { display: flex; flex-direction: column; gap: 16px; }
-
-.educationWrap { display: flex; flex-direction: column; gap: 16px; }
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 860px) {
-  .grid { grid-template-columns: 1fr; }
-}
-
-/* ── Inlined: SkillCard styles ───────────────────────────── */
-.skillCard {
-  position: relative;
+/* ── Info chips row ──────────────────────────────────────── */
+.infoChips {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.chip {
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 28px 20px;
+  gap: 14px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
-  cursor: default;
-  transition:
-    border-color var(--transition),
-    transform var(--transition),
-    box-shadow var(--transition);
+  padding: 14px 18px;
+  transition: border-color var(--transition);
 }
 
-.skillCard:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+.chip:hover {
+  border-color: rgba(194, 98, 10, 0.3);
 }
 
-.skillIconWrap {
-  width: 56px;
-  height: 56px;
+.chipIcon {
+  font-size: 1.15rem;
+  width: 36px; height: 36px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255,255,255,0.04);
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
 }
 
-.skillIcon {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+.chipLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
 }
 
-.skillLabel {
+.chipValue {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: 0.02em;
 }
 
-.skillGlow {
-  position: absolute;
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 60px;
-  background: var(--accent, var(--blue-vivid));
-  opacity: 0;
-  border-radius: 50%;
-  filter: blur(30px);
-  transition: opacity var(--transition);
+/* ── Right col ───────────────────────────────────────────── */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-left: 1px solid var(--border);
+  padding-left: 56px;
 }
 
-.skillCard:hover .skillGlow { opacity: 0.2; }
+.educationWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.subsectionLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .rightCol {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 48px;
+  }
+}

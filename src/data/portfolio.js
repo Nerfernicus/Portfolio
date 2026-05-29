@@ -5,10 +5,10 @@ export const BRAND_NAME = '~El Builds'
 export const PERSONAL = {
   name: 'Raphael Dela Cruz',
   title: 'Aspiring Frontend Developer and Project Manager',
-  tagline: 'ASPIRING FRONTEND DEV · PM',
+  tagline: 'ASPIRING FRONTEND DEV · PROJECT MANAGER',
   bio: [
-    'Dedicated to building intuitive, high-performing web interfaces and translating creative concepts into pixel-perfect, interactive reality, while organizing workflows to bring digital projects to life successfully.',
-    'With each game I play, I see the possibility of developing games that are both fascinating and helpful to gamers. My enthusiasm for technology and gaming has driven my ambitions in the realm of game development.',
+    'Dedicated to building intuitive, high-performing web interfaces and translating creative concepts into pixel-perfect, interactive experiences, while organizing workflows to bring digital projects to life successfully.',
+    'With every game I play, I see the possibility of creating experiences that are both engaging and meaningful. My passion for technology and gaming continues to fuel my ambitions in the world of development.',
   ],
   profileImg: '/assets/Profile Img.jpg',
   introVideo: '/assets/IntroVid.mp4',
@@ -63,35 +63,36 @@ export const EDUCATION = [
 export const PROJECTS = [
   {
     id: 1,
-    image: '/projects/Scia.png',   // put your screenshot in public/projects/
+    image: '/projects/Scia.png',
     name: 'SCIA Admin Platform',
     tech: ['React', 'TypeScript', 'Firebase', 'NativeWind'],
-    description: 'A role-based web command center bridging OSCA and local Barangays. This secure digital hub equips OSCA with seamless user and ID management tools, while empowering Barangays to coordinate health services and monitor real-time SOS alerts, all connected by a shared community broadcasting system.',
+    description: 'A role-based web command center bridging OSCA and local Barangays. This secure digital hub equips OSCA with seamless user and ID management tools, while empowering Barangays to coordinate health services and monitor real-time SOS alerts — all connected through a shared community broadcasting system.',
     repo: 'https://github.com/Nerfernicus/SCIA_Admin_Firebase',
-    live: 'https://www.scia-osca.site/',   // or an APK/download link
+    live: 'https://www.scia-osca.site/',
   },
   {
     id: 2,
-    image: '/projects/bulakenyos.png',   // put your screenshot in public/projects/
+    image: '/projects/bulakenyos.png',
     name: 'Bulakenyos Ordering System',
     tech: ['HTML5', 'CSS', 'PHP', 'Vercel', 'JavaScript'],
-    description: 'Bulakenyos is a responsive, single-page restaurant web application built with React. It provides customers with an interactive digital menu, multi-branch location details with embedded maps, and direct links to delivery platforms like GrabFood and Foodpanda. The platform allows users to easily browse authentic Filipino dishes, view branch hours in Valenzuela and Caloocan, and submit inquiries through a seamless contact form.',
+    description: 'Bulakenyos is a responsive, single-page restaurant web application. It provides customers with an interactive digital menu, multi-branch location details with embedded maps, and direct links to delivery platforms like GrabFood and Foodpanda. Users can browse authentic Filipino dishes, view branch hours across Valenzuela and Caloocan, and submit inquiries through a seamless contact form.',
     repo: 'https://github.com/jbio9090/BulakenyosWebsite',
-    live: 'https://bulakenyos.page.gd/',   // or an APK/download link
+    live: 'https://bulakenyos.page.gd/',
   },
   {
     id: 3,
-    image: '/projects/classrecord.png',   // put your screenshot in public/projects/
+    image: '/projects/classrecord.png',
     name: 'Class Record System',
     tech: ['React', 'CSS', 'Appwrite', 'Vercel'],
-    description: 'Class Record is a role-based academic platform where administrators maintain complete control over the entire campus ecosystem. Within the system, educators are equipped to manage their specific students, update grades, and track daily attendance. To keep the experience seamless, the student portal is designed for pure simplicity, allowing them to quickly input their attendance and focus on learning.',
+    description: 'Class Record is a role-based academic platform where administrators maintain complete control over the entire campus ecosystem. Educators can manage their students, update grades, and track daily attendance with ease. The student portal is designed for pure simplicity, allowing learners to quickly log their attendance and stay focused on their studies.',
     repo: 'https://github.com/Nerfernicus/Class_Record',
-    live: 'https://class-records.vercel.app/',   // or an APK/download link
+    live: 'https://class-records.vercel.app/',
   },
 ]
 
 export const NAV_LINKS = [
   { href: '#home',    label: 'Home'    },
+  { href: '#about',   label: 'About'   },
   { href: '#stack',   label: 'Stack'   },
   { href: '#works',   label: 'Works'   },
   { href: '#contact', label: 'Contact' },

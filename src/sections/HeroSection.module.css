@@ -6,7 +6,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 120px 0 80px;
+  padding: 128px 0 96px;
   overflow: hidden;
 }
 
@@ -15,8 +15,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
   z-index: 0;
@@ -29,7 +29,7 @@
   width: 640px;
   height: 640px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 65%);
   filter: blur(80px);
   z-index: 0;
   animation: driftA 14s ease-in-out infinite alternate;
@@ -39,11 +39,11 @@
   position: absolute;
   bottom: -80px;
   left: -80px;
-  width: 480px;
-  height: 480px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
-  filter: blur(80px);
+  background: radial-gradient(circle, rgba(194, 98, 10, 0.12) 0%, transparent 70%);
+  filter: blur(90px);
   z-index: 0;
   animation: driftB 18s ease-in-out infinite alternate;
 }
@@ -64,7 +64,7 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 64px;
+  gap: 72px;
   align-items: center;
 }
 
@@ -74,29 +74,29 @@
 .textCol {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
-/* ── Intro block — title + bio at very top ───────────────── */
+/* ── Intro block ─────────────────────────────────────────── */
 .introBlock {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .introTitle {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--blue-vivid);
+  color: var(--blue-light);
 }
 
 .introBio {
   font-size: 0.975rem;
   color: var(--text-secondary);
-  line-height: 1.85;
-  border-left: 3px solid var(--blue-vivid);
+  line-height: 1.9;
+  border-left: 3px solid var(--amber-mid);
   padding-left: 18px;
   max-width: 500px;
   margin: 0;
@@ -121,7 +121,7 @@
 }
 
 .nameLast {
-  background: linear-gradient(135deg, #60a5fa 10%, #2563eb 55%, #f59e0b 100%);
+  background: linear-gradient(135deg, #60a5fa 5%, #2563eb 45%, var(--amber) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -138,28 +138,28 @@
 .btnPrimary {
   display: inline-flex;
   align-items: center;
-  padding: 13px 30px;
-  font-size: 0.85rem;
+  padding: 13px 32px;
+  font-size: 0.83rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background: var(--blue-vivid);
   color: #fff;
   border-radius: 4px;
-  box-shadow: 4px 4px 0 rgba(96, 165, 250, 0.3);
+  box-shadow: 4px 4px 0 rgba(96, 165, 250, 0.25), 0 0 24px rgba(37, 99, 235, 0.2);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btnPrimary:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 rgba(96, 165, 250, 0.4);
+  box-shadow: 6px 6px 0 rgba(96, 165, 250, 0.35), 0 0 32px rgba(37, 99, 235, 0.3);
 }
 
 .btnGhost {
   display: inline-flex;
   align-items: center;
-  padding: 13px 30px;
-  font-size: 0.85rem;
+  padding: 13px 32px;
+  font-size: 0.83rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -170,11 +170,10 @@
 }
 
 .btnGhost:hover {
-  border-color: var(--blue-light);
-  color: var(--blue-light);
+  border-color: var(--amber-mid);
+  color: var(--amber-gold);
   transform: translate(-2px, -2px);
 }
-
 
 /* ═══════════════════════════════════════════════════════════
    RIGHT COLUMN
@@ -184,6 +183,38 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+}
+
+/* ── Unified right card wrapper ──────────────────────────── */
+.rightCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(194, 98, 10, 0.08);
+  width: 100%;
+  max-width: 340px;
+}
+
+.rightCard .photoStack {
+  max-width: 100%;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.rightCard .infoStrip {
+  max-width: 100%;
+  width: 100%;
+  margin-top: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 16px 0 0 0;
+  border-top: 1px solid var(--border);
 }
 
 /* ── Polaroid photo card ─────────────────────────────────── */
@@ -203,7 +234,7 @@
   height: 100%;
   background: var(--amber);
   border-radius: 6px;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 /* main card */
@@ -331,7 +362,7 @@
 }
 
 .infoLabel {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -349,7 +380,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
@@ -378,7 +409,7 @@
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 56px;
     text-align: center;
   }
   .textCol { align-items: center; }
@@ -398,34 +429,27 @@
   .photoStack,
   .infoStrip { max-width: 100%; }
 }
-/* ── Unified right card wrapper ──────────────────────────── */
-.rightCard {
-  display: flex;
-  flex-direction: column;
+
+/* ── CV Download button ──────────────────────────────────── */
+.btnCV {
+  display: inline-flex;
   align-items: center;
-  gap: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
-  width: 100%;
-  max-width: 340px;
+  gap: 7px;
+  padding: 13px 26px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-gold);
+  border: 2px solid var(--amber-mid);
+  border-radius: 4px;
+  background: rgba(194, 98, 10, 0.08);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
 }
 
-.rightCard .photoStack {
-  max-width: 100%;
-  width: 100%;
-  margin-bottom: 20px;
-}
-
-.rightCard .infoStrip {
-  max-width: 100%;
-  width: 100%;
-  margin-top: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 12px 0 0 0;
-  border-top: 1px solid var(--border);
+.btnCV:hover {
+  background: rgba(194, 98, 10, 0.18);
+  border-color: var(--amber-gold);
+  color: #fff;
+  transform: translate(-2px, -2px);
 }

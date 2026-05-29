@@ -21,7 +21,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--blue-vivid);
+  background: var(--amber-mid);
 }
 
 .brandName {
@@ -51,9 +51,9 @@
 }
 
 .backTop:hover {
-  color: var(--blue-light);
-  border-color: var(--border-hover);
-  background: rgba(59, 130, 246, 0.06);
+  color: var(--amber-gold);
+  border-color: rgba(194, 98, 10, 0.4);
+  background: rgba(194, 98, 10, 0.06);
 }
 
 @media (max-width: 560px) {

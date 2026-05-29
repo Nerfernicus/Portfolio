@@ -32,15 +32,15 @@
 }
 
 .dotActive {
-  border-color: var(--blue-vivid);
-  background: rgba(37, 99, 235, 0.1);
-  box-shadow: 0 0 16px rgba(37, 99, 235, 0.3);
+  border-color: var(--amber-mid);
+  background: rgba(194, 98, 10, 0.1);
+  box-shadow: 0 0 18px rgba(194, 98, 10, 0.25);
 }
 
 .line {
   flex: 1;
   width: 2px;
-  background: linear-gradient(to bottom, var(--border), transparent);
+  background: linear-gradient(to bottom, rgba(194, 98, 10, 0.3), transparent);
   min-height: 24px;
   margin: 6px 0;
 }
@@ -49,8 +49,8 @@
 .content {
   flex: 1;
   text-align: left;
-  padding: 12px 18px;
-  margin-bottom: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -59,13 +59,13 @@
 }
 
 .content:hover {
-  border-color: var(--border-hover);
+  border-color: rgba(194, 98, 10, 0.3);
   background: var(--bg-elevated);
 }
 
 .contentOpen {
-  border-color: rgba(37, 99, 235, 0.35);
-  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(194, 98, 10, 0.4);
+  background: rgba(194, 98, 10, 0.04);
 }
 
 .header {
@@ -83,9 +83,9 @@
 }
 
 .period {
-  font-size: 0.78rem;
-  color: var(--blue-light);
-  font-weight: 500;
+  font-size: 0.76rem;
+  color: var(--amber-gold);
+  font-weight: 600;
 }
 
 .chevron {
@@ -98,7 +98,7 @@
 
 .chevronOpen {
   transform: rotate(90deg);
-  color: var(--blue-light);
+  color: var(--amber-mid);
 }
 
 /* ── Detail ──────────────────────────────────────────────── */

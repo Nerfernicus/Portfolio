@@ -2,25 +2,31 @@
 
 /* ── CSS Variables ───────────────────────────────────────── */
 :root {
-  --bg-base:        #050d1c;
-  --bg-surface:     #091425;
-  --bg-elevated:    #0e1d38;
-  --bg-card:        #111f3a;
+  /* Deeper, richer midnight base */
+  --bg-base:        #040b18;
+  --bg-surface:     #07111f;
+  --bg-elevated:    #0b1829;
+  --bg-card:        #0f1e33;
 
+  /* Blue — slightly desaturated for elegance */
   --blue-vivid:     #2563eb;
   --blue-bright:    #3b82f6;
   --blue-light:     #60a5fa;
   --blue-glow:      rgba(37, 99, 235, 0.35);
 
-  --amber:          #f59e0b;
-  --amber-soft:     rgba(245, 158, 11, 0.15);
+  /* Burnt orange / amber accent */
+  --amber:          #c2620a;
+  --amber-mid:      #d97706;
+  --amber-gold:     #f59e0b;
+  --amber-soft:     rgba(194, 98, 10, 0.15);
+  --amber-glow:     rgba(217, 119, 6, 0.25);
 
   --text-primary:   #eef2ff;
   --text-secondary: #94a3b8;
   --text-muted:     #4b5e7e;
 
-  --border:         rgba(59, 130, 246, 0.15);
-  --border-hover:   rgba(59, 130, 246, 0.4);
+  --border:         rgba(59, 130, 246, 0.12);
+  --border-hover:   rgba(59, 130, 246, 0.38);
 
   --radius-sm:      8px;
   --radius-md:      14px;
@@ -52,13 +58,13 @@ body {
 /* ── Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-base); }
-::-webkit-scrollbar-thumb { background: var(--blue-vivid); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
 
 /* ── Utility ─────────────────────────────────────────────── */
 .container {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 /* Scroll reveal animation */
@@ -76,9 +82,9 @@ body {
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
 
-/* Gradient text utility */
+/* Gradient text utility — blue to amber */
 .gradient-text {
-  background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue-vivid) 50%, var(--amber) 100%);
+  background: linear-gradient(135deg, var(--amber-gold) 0%, var(--amber) 60%, #a84f08 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -89,10 +95,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 a { text-decoration: none; color: inherit; }
 
 /* ── Section Header (shared across all sections) ─────────── */
-/* SectionHeader was inlined — styles live here to avoid duplication */
 .section-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 48px;
 }
 
 .section-eyebrow {
@@ -100,29 +105,29 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
   gap: 14px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--blue-light);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .section-line {
   display: block;
-  width: 36px;
+  width: 40px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--blue-vivid), transparent);
+  background: linear-gradient(90deg, transparent, var(--amber-mid), transparent);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .section-subtitle {
@@ -130,5 +135,5 @@ a { text-decoration: none; color: inherit; }
   color: var(--text-secondary);
   max-width: 520px;
   margin: 0 auto;
-  line-height: 1.8;
+  line-height: 1.85;
 }
