@@ -65,7 +65,7 @@ export const EDUCATION = [
 export const PROJECTS = [
   {
     id: 1,
-    image: '/projects/scia.png',
+    image: '/projects/Scia.png',
     name: 'SCIA Admin Platform',
     tech: ['React', 'TypeScript', 'Firebase', 'NativeWind'],
     description: 'A role-based web command center bridging OSCA and local Barangays. This secure digital hub equips OSCA with seamless user and ID management tools, while empowering Barangays to coordinate health services and monitor real-time SOS alerts — all connected through a shared community broadcasting system.',
