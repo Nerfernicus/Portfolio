@@ -89,7 +89,7 @@ export default function HeroSection() {
             <a href="#works"   className={styles.btnPrimary}>View My Works</a>
             <a href="#contact" className={styles.btnGhost}>Get In Touch</a>
             <a
-              href="/CV/Resume.pdf"
+              href="/CV/Dela Cruz_Raphael_Resume.pdf"
               download
               className={styles.btnCV}
             >

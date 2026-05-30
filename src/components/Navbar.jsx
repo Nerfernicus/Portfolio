@@ -63,7 +63,7 @@ export default function Navbar() {
 
         {/* CV Download */}
         <a
-          href="/CV/Resume.pdf"
+          href="/CV/Dela Cruz_Raphael_Resume.pdf"
           download
           className={styles.cvBtn}
         >
@@ -104,7 +104,7 @@ export default function Navbar() {
           </a>
         ))}
         <a
-          href="/CV/Resume.pdf"
+          href="/CV/Dela Cruz_Raphael_Resume.pdf"
           download
           className={styles.drawerCv}
           onClick={() => setMenuOpen(false)}
