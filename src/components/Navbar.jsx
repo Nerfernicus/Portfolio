@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { NAV_LINKS, BRAND_NAME } from '../data/portfolio'
 import styles from './Navbar.module.css'
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [active, setActive]     = useState('#home')
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled]   = useState(false)
+  const [active, setActive]       = useState('#home')
+  const [menuOpen, setMenuOpen]   = useState(false)
+  const headerRef                 = useRef(null)
 
+  /* ── Scroll → scrolled state ── */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  /* ── Active section via IntersectionObserver ── */
   useEffect(() => {
     const sections = NAV_LINKS.map(({ href }) =>
       document.querySelector(href)
@@ -31,13 +34,46 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  /* ── Click outside → close menu ── */
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('touchstart', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('touchstart', handleClickOutside)
+    }
+  }, [menuOpen])
+
+  /* ── Lock body scroll when menu open ── */
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
+
+  /* ── Close menu on scroll (mobile UX) ── */
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleScroll = () => setMenuOpen(false)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [menuOpen])
+
   const handleClick = (href) => {
     setActive(href)
     setMenuOpen(false)
   }
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+    <header
+      ref={headerRef}
+      className={`${styles.header} ${scrolled ? styles.scrolled : ''} ${menuOpen ? styles.menuOpen : ''}`}
+    >
       <div className={`${styles.inner} container`}>
 
         {/* Brand */}
@@ -92,13 +128,17 @@ export default function Navbar() {
       </div>
 
       {/* Mobile drawer */}
-      <div className={`${styles.drawer} ${menuOpen ? styles.drawerOpen : ''}`}>
+      <div
+        className={`${styles.drawer} ${menuOpen ? styles.drawerOpen : ''}`}
+        aria-hidden={!menuOpen}
+      >
         {NAV_LINKS.map(({ href, label }) => (
           <a
             key={href}
             href={href}
             className={`${styles.drawerLink} ${active === href ? styles.drawerLinkActive : ''}`}
             onClick={() => handleClick(href)}
+            tabIndex={menuOpen ? 0 : -1}
           >
             {label}
           </a>
@@ -108,10 +148,16 @@ export default function Navbar() {
           download
           className={styles.drawerCv}
           onClick={() => setMenuOpen(false)}
+          tabIndex={menuOpen ? 0 : -1}
         >
           ↓ Download CV
         </a>
-        <a href="#contact" className={styles.drawerCta} onClick={() => handleClick('#contact')}>
+        <a
+          href="#contact"
+          className={styles.drawerCta}
+          onClick={() => handleClick('#contact')}
+          tabIndex={menuOpen ? 0 : -1}
+        >
           Let's Talk
         </a>
       </div>

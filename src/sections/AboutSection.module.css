@@ -159,3 +159,22 @@
     padding-top: 48px;
   }
 }
+
+@media (max-width: 768px) {
+  .section::after { display: none; }
+}
+/* ══ Extra mobile fixes ══════════════════════════════════ */
+@media (max-width: 480px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .bioCard {
+    padding: 22px 18px;
+  }
+
+  .rightCol {
+    padding-top: 32px;
+    gap: 12px;
+  }
+}

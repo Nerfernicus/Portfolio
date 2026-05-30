@@ -5,7 +5,7 @@ import styles from './WorksSection.module.css'
 
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="section-header reveal">
+    <div className="section-header">
       {eyebrow && (
         <p className="section-eyebrow">
           <span className="section-line" />
@@ -32,8 +32,8 @@ function ProjectCard({ project, index }) {
 
   return (
     <div
-      className={`${styles.card} reveal`}
-      style={{ transitionDelay: `${(index % 3) * 0.1}s` }}
+      className={styles.card}
+      
     >
       <div className={styles.imageWrap}>
         <img

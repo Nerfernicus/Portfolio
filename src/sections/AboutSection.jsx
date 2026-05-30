@@ -6,7 +6,7 @@ import styles from './AboutSection.module.css'
 
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="section-header reveal">
+    <div className="section-header">
       {eyebrow && (
         <p className="section-eyebrow">
           <span className="section-line" />
@@ -41,7 +41,7 @@ export default function AboutSection() {
 
           {/* Left: Bio */}
           <div className={styles.leftCol}>
-            <div className={`${styles.bioCard} reveal reveal-delay-1`}>
+            <div className={styles.bioCard}>
               <p className={styles.bioEyebrow}>My Story</p>
               {PERSONAL.aboutBio.map((p, i) => (
                 <p key={i} className={styles.bioPara}>{p}</p>
@@ -51,7 +51,7 @@ export default function AboutSection() {
 
           {/* Right: Education timeline */}
           <div className={styles.rightCol}>
-            <div className={`${styles.educationWrap} reveal reveal-delay-2`}>
+            <div className={styles.educationWrap}>
               <p className={styles.subsectionLabel}>Educational Background</p>
               <EducationTimeline />
             </div>

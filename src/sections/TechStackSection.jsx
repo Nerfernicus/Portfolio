@@ -6,7 +6,7 @@ import styles from './TechStackSection.module.css'
 /* ── Inlined: SectionHeader ─────────────────────────────── */
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="section-header reveal">
+    <div className="section-header">
       {eyebrow && (
         <p className="section-eyebrow">
           <span className="section-line" />
@@ -135,7 +135,7 @@ function TechChip({ name, icon, color, level = 60, index }) {
 function CategoryRow({ category, iconType, items, delay }) {
   return (
     <div
-      className={`${styles.categoryRow} reveal`}
+      className={styles.categoryRow}
       style={{ transitionDelay: `${delay}s` }}
     >
       <div className={styles.categoryLabel}>

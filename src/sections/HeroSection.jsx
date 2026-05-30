@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { PERSONAL } from '../data/portfolio'
-import useScrollReveal from '../hooks/useScrollReveal'
 import styles from './HeroSection.module.css'
 
 
@@ -59,10 +58,8 @@ function InfoStrip() {
 }
 
 export default function HeroSection() {
-  const ref = useScrollReveal('-200px 0px -50px 0px')
-
   return (
-    <section id="home" className={styles.section} ref={ref}>
+    <section id="home" className={styles.section}>
       <div className={styles.gridBg}    aria-hidden="true" />
       <div className={styles.glowRight} aria-hidden="true" />
       <div className={styles.glowLeft}  aria-hidden="true" />
@@ -71,12 +68,12 @@ export default function HeroSection() {
 
         {/* LEFT COLUMN */}
         <div className={styles.textCol}>
-          <div className={`${styles.introBlock} reveal`}>
+          <div className={styles.introBlock}>
             <p className={styles.introTitle}>{PERSONAL.title}</p>
             <p className={styles.introBio}>{PERSONAL.bio[0]}</p>
           </div>
 
-          <h1 className={`${styles.name} reveal reveal-delay-1`}>
+          <h1 className={styles.name}>
             <span className={styles.nameFirst}>
               {PERSONAL.name.split(' ')[0]}
             </span>
@@ -85,7 +82,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <div className={`${styles.actions} reveal reveal-delay-2`}>
+          <div className={styles.actions}>
             <a href="#works"   className={styles.btnPrimary}>View My Works</a>
             <a href="#contact" className={styles.btnGhost}>Get In Touch</a>
             <a
@@ -105,7 +102,7 @@ export default function HeroSection() {
 
         {/* RIGHT COLUMN */}
         <div className={styles.mediaCol}>
-          <div className={`${styles.rightCard} reveal reveal-delay-1`}>
+          <div className={styles.rightCard}>
             <PhotoCard name={PERSONAL.name} src={PERSONAL.profileImg} />
             <InfoStrip />
           </div>

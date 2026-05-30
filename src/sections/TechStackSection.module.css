@@ -110,11 +110,9 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   cursor: default;
-  opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  opacity: 1;
+  transform: translateY(0) scale(1);
   transition:
-    opacity 0.4s ease,
-    transform 0.4s ease,
     border-color var(--transition),
     box-shadow var(--transition);
   position: relative;
@@ -129,7 +127,7 @@
   right: 0;
   height: 2px;
   background: var(--chip-color, #3b82f6);
-  opacity: 0;
+  opacity: 1;
   transition: opacity var(--transition);
 }
 
@@ -232,4 +230,8 @@
 
 @media (max-width: 480px) {
   .chipsGrid { gap: 6px; }
+}
+
+@media (max-width: 768px) {
+  .section::after { display: none; }
 }

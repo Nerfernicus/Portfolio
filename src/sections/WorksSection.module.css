@@ -187,3 +187,31 @@
 .toggleBtn:hover {
   color: var(--amber-gold);
 }
+
+@media (max-width: 768px) {
+  .section::after { display: none; }
+}
+/* ══ Extra mobile fixes ══════════════════════════════════ */
+@media (max-width: 480px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid {
+    gap: 20px;
+  }
+
+  .cardBody {
+    padding: 18px 18px 20px;
+  }
+
+  .cardActions {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 100px;
+  }
+}

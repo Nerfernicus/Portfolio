@@ -54,7 +54,7 @@
   width: 100px;
   height: 60px;
   background: var(--accent, var(--blue-vivid));
-  opacity: 0;
+  opacity: 1;
   border-radius: 50%;
   filter: blur(30px);
   transition: opacity var(--transition);

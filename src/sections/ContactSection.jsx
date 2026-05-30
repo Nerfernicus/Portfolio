@@ -7,7 +7,7 @@ import styles from './ContactSection.module.css'
 /* Styles live in global.css (.section-header, .section-eyebrow, etc.) */
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="section-header reveal">
+    <div className="section-header">
       {eyebrow && (
         <p className="section-eyebrow">
           <span className="section-line" />
@@ -179,7 +179,7 @@ export default function ContactSection() {
         <div className={styles.layout}>
 
           {/* ── Left: Connect With Me card ────────────────── */}
-          <div className={`${styles.infoCol} reveal reveal-delay-1`}>
+          <div className={styles.infoCol}>
             <div className={styles.infoCard}>
               <div className={styles.infoDecor} aria-hidden="true">
                 <div className={styles.decorCircle1} />
@@ -195,7 +195,7 @@ export default function ContactSection() {
           </div>
 
           {/* ── Right: Form ───────────────────────────────── */}
-          <div className={`${styles.formCol} reveal reveal-delay-2`}>
+          <div className={styles.formCol}>
             <div className={styles.formHeader}>
               <p className={styles.formHeaderTitle}>Contact Information</p>
               <p className={styles.formHeaderSub}>

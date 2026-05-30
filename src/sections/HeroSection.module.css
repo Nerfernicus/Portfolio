@@ -1,255 +1,289 @@
-/* ═══════════════════════════════════════════════════════════
+/* ════════════════════════════════════════════════════
    HERO SECTION
-   ═══════════════════════════════════════════════════════════ */
+   ════════════════════════════════════════════════════ */
+
 .section {
-  position: relative;
-  min-height: 100svh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 128px 0 96px;
+  position: relative;
   overflow: hidden;
+  background: var(--bg-base);
+  padding-top: 80px;
 }
 
-/* ── Background decorations ──────────────────────────────── */
+/* ── Background grid ── */
 .gridBg {
   position: absolute;
   inset: 0;
   background-image:
     linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
-  z-index: 0;
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  pointer-events: none;
 }
 
+/* ── Ambient glows ── */
 .glowRight {
   position: absolute;
-  top: -100px;
-  right: -100px;
+  top: 15%;
+  right: -120px;
   width: 640px;
   height: 640px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 65%);
-  filter: blur(80px);
-  z-index: 0;
-  animation: driftA 14s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
+  pointer-events: none;
 }
 
 .glowLeft {
   position: absolute;
-  bottom: -80px;
-  left: -80px;
-  width: 520px;
-  height: 520px;
+  bottom: 5%;
+  left: -100px;
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(194, 98, 10, 0.12) 0%, transparent 70%);
-  filter: blur(90px);
-  z-index: 0;
-  animation: driftB 18s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(194, 98, 10, 0.08) 0%, transparent 65%);
+  pointer-events: none;
 }
 
-@keyframes driftA {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(-30px, 40px) scale(1.1); }
-}
-
-@keyframes driftB {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(30px, -20px) scale(0.95); }
-}
-
-/* ── Two-column layout ───────────────────────────────────── */
+/* ── Two-column layout ── */
 .inner {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 72px;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
   align-items: center;
+  width: 100%;
+  padding-top: 48px;
+  padding-bottom: 64px;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   LEFT COLUMN
-   ═══════════════════════════════════════════════════════════ */
+/* ── Left: Text column ── */
 .textCol {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 30px;
 }
 
-/* ── Intro block ─────────────────────────────────────────── */
 .introBlock {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .introTitle {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--amber-mid);
 }
 
 .introBio {
-  font-size: 0.975rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.9;
-  border-left: 3px solid var(--amber-mid);
-  padding-left: 18px;
-  max-width: 500px;
-  margin: 0;
+  line-height: 1.8;
+  max-width: 520px;
 }
 
-/* ── Name ────────────────────────────────────────────────── */
+/* ── Name ── */
 .name {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6.5vw, 5rem);
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin: 0;
   display: flex;
   flex-direction: column;
+  gap: 0;
+  line-height: 1.05;
 }
 
 .nameFirst {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
   color: var(--text-primary);
-  display: block;
+  letter-spacing: -0.02em;
 }
 
 .nameLast {
-  background: linear-gradient(135deg, #60a5fa 5%, #2563eb 45%, var(--amber) 100%);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--amber-gold) 0%, var(--amber) 60%, #a84f08 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  display: block;
+  letter-spacing: -0.02em;
 }
 
-/* ── CTA buttons ─────────────────────────────────────────── */
+/* ── CTA Buttons ── */
 .actions {
   display: flex;
-  gap: 14px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .btnPrimary {
   display: inline-flex;
   align-items: center;
-  padding: 13px 32px;
-  font-size: 0.83rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 13px 28px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 600;
   background: var(--blue-vivid);
   color: #fff;
-  border-radius: 4px;
-  box-shadow: 4px 4px 0 rgba(96, 165, 250, 0.25), 0 0 24px rgba(37, 99, 235, 0.2);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 
 .btnPrimary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 rgba(96, 165, 250, 0.35), 0 0 32px rgba(37, 99, 235, 0.3);
+  background: var(--blue-bright);
+  box-shadow: 0 6px 28px rgba(37, 99, 235, 0.45);
+  transform: translateY(-2px);
 }
 
 .btnGhost {
   display: inline-flex;
   align-items: center;
-  padding: 13px 32px;
-  font-size: 0.83rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  border: 2px solid var(--border-hover);
-  border-radius: 4px;
-  transition: border-color 0.2s, color 0.2s, transform 0.15s, box-shadow 0.15s;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
 }
 
 .btnGhost:hover {
-  border-color: var(--amber-mid);
-  color: var(--amber-gold);
-  transform: translate(-2px, -2px);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: rgba(59, 130, 246, 0.05);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   RIGHT COLUMN
-   ═══════════════════════════════════════════════════════════ */
+.btnCV {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber-gold);
+  border: 1.5px solid var(--amber-mid);
+  background: rgba(194, 98, 10, 0.07);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btnCV:hover {
+  background: rgba(194, 98, 10, 0.18);
+  border-color: var(--amber-gold);
+  color: #fff;
+}
+
+/* ── Right: Media column ── */
 .mediaCol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
 }
 
-/* ── Unified right card wrapper ──────────────────────────── */
 .rightCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(194, 98, 10, 0.08);
+  gap: 16px;
   width: 100%;
-  max-width: 340px;
 }
 
-.rightCard .photoStack {
-  max-width: 100%;
-  width: 100%;
-  margin-bottom: 20px;
-}
-
-.rightCard .infoStrip {
-  max-width: 100%;
-  width: 100%;
-  margin-top: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 16px 0 0 0;
-  border-top: 1px solid var(--border);
-}
-
-/* ── Polaroid photo card ─────────────────────────────────── */
+/* ── Photo card (stacked effect) ── */
 .photoStack {
   position: relative;
   width: 100%;
   max-width: 320px;
-  flex-shrink: 0;
+  margin: 0 auto;
+  /* Outer amber halo around the whole stack */
+  filter: drop-shadow(0 0 28px rgba(194, 98, 10, 0.22));
 }
 
-/* amber offset behind */
 .cardBack {
   position: absolute;
-  top: -10px;
-  right: -12px;
-  width: 100%;
-  height: 100%;
-  background: var(--amber);
-  border-radius: 6px;
-  opacity: 0.85;
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  bottom: -16px;
+  /* Amber-tinted back card */
+  background: linear-gradient(145deg, rgba(194, 98, 10, 0.12), rgba(11, 24, 41, 0.9));
+  border: 1px solid rgba(194, 98, 10, 0.35);
+  border-radius: var(--radius-lg);
 }
 
-/* main card */
 .cardMain {
   position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: var(--bg-elevated);
-  border: 3px solid var(--text-primary);
-  border-radius: 6px;
+  z-index: 1;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  /* Amber border glow */
+  border: 1.5px solid rgba(217, 119, 6, 0.55);
+  aspect-ratio: 3 / 4;
+  background: var(--bg-card);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(194, 98, 10, 0.08),
+    inset 0 0 40px rgba(194, 98, 10, 0.04);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-/* ── Placeholder (no photo yet) ──────────────────────────── */
+.cardMain:hover {
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(194, 98, 10, 0.18),
+    inset 0 0 40px rgba(194, 98, 10, 0.06);
+}
+
+/* Elegant amber gradient vignette at bottom of photo */
+.cardMain::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(
+    to top,
+    rgba(194, 98, 10, 0.28) 0%,
+    rgba(11, 24, 41, 0.18) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Amber corner accent — top-left */
+.cardMain::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-gold), transparent 70%);
+  z-index: 3;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.cardMain:hover .photo {
+  transform: scale(1.03);
+}
+
+/* ── Placeholder (no photo yet) ── */
 .placeholder {
   position: absolute;
   inset: 0;
@@ -258,111 +292,80 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
   padding: 24px;
   text-align: center;
 }
 
 .placeholderRing {
-  width: 88px;
-  height: 88px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue-vivid), var(--blue-bright));
+  border: 2px dashed var(--amber-mid);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 40px rgba(37, 99, 235, 0.5);
 }
 
 .placeholderInitials {
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--amber-mid);
 }
 
 .placeholderHint {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .placeholderHint code {
-  display: block;
-  margin-top: 6px;
+  color: var(--amber-mid);
   font-size: 0.68rem;
-  color: var(--blue-light);
-  background: rgba(37, 99, 235, 0.12);
-  padding: 4px 10px;
-  border-radius: 4px;
-  word-break: break-all;
 }
 
-/* real photo */
-.photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: opacity 0.4s ease;
-}
-
-/* badge */
+/* ── Badge on photo card ── */
 .badge {
   position: absolute;
-  bottom: -14px;
-  right: -14px;
-  background: var(--blue-bright);
+  bottom: 16px;
+  right: -16px;
+  background: var(--blue-vivid);
   color: #fff;
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 3px;
-  box-shadow: 3px 3px 0 rgba(37, 99, 235, 0.5);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 100px;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
   z-index: 2;
+  white-space: nowrap;
 }
 
-/* ── Info strip ──────────────────────────────────────────── */
+/* ── Info strip below photo ── */
 .infoStrip {
-  width: 100%;
-  max-width: 320px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 14px 16px;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 18px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .infoItem {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
 .infoIcon {
-  font-size: 1.1rem;
-  line-height: 1;
-  width: 34px;
-  height: 34px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  font-size: 1.2rem;
 }
 
 .infoLabel {
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -371,7 +374,7 @@
 }
 
 .infoValue {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -379,9 +382,8 @@
 .statusRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .statusDot {
@@ -389,67 +391,110 @@
   height: 8px;
   border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
-  animation: blink 2s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulseDot 2s ease-in-out infinite;
   flex-shrink: 0;
 }
 
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
+  50%       { box-shadow: 0 0 18px rgba(34, 197, 94, 0.9); }
+}
+
 .statusText {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #4ade80;
+  white-space: nowrap;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr 360px;
+    gap: 48px;
+  }
 }
 
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 860px) {
   .inner {
     grid-template-columns: 1fr;
-    gap: 56px;
+    gap: 44px;
     text-align: center;
+    padding-top: 24px;
+    padding-bottom: 48px;
   }
-  .textCol { align-items: center; }
-  .introBio { text-align: left; }
-  .actions { justify-content: center; }
+
   .mediaCol {
-    flex-direction: row;
-    flex-wrap: wrap;
+    order: -1;
+  }
+
+  .photoStack {
+    max-width: 260px;
+  }
+
+  .badge {
+    right: 0;
+    bottom: 10px;
+  }
+
+  .cardBack {
+    top: 12px;
+    left: 12px;
+    right: -10px;
+    bottom: -12px;
+  }
+
+  .introBio {
+    margin: 0 auto;
+  }
+
+  .actions {
     justify-content: center;
   }
-  .photoStack,
-  .infoStrip { max-width: 280px; }
+
+  .infoStrip {
+    justify-content: center;
+  }
 }
 
-@media (max-width: 520px) {
-  .mediaCol { flex-direction: column; align-items: center; }
-  .photoStack,
-  .infoStrip { max-width: 100%; }
-}
+@media (max-width: 480px) {
+  .section {
+    padding-top: 70px;
+  }
 
-/* ── CV Download button ──────────────────────────────────── */
-.btnCV {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 13px 26px;
-  font-size: 0.83rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--amber-gold);
-  border: 2px solid var(--amber-mid);
-  border-radius: 4px;
-  background: rgba(194, 98, 10, 0.08);
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
-}
+  .inner {
+    padding-top: 16px;
+    padding-bottom: 32px;
+    gap: 32px;
+  }
 
-.btnCV:hover {
-  background: rgba(194, 98, 10, 0.18);
-  border-color: var(--amber-gold);
-  color: #fff;
-  transform: translate(-2px, -2px);
+  .photoStack {
+    max-width: 220px;
+  }
+
+  .nameFirst,
+  .nameLast {
+    font-size: clamp(2.2rem, 11vw, 3rem);
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btnPrimary,
+  .btnGhost,
+  .btnCV {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .infoStrip {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
