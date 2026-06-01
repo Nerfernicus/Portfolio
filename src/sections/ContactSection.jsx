@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
-import { CONTACT_FORM_ENDPOINT } from '../data/portfolio'
+// Vercel serverless function endpoint (api/contact.js → /api/contact)
+const CONTACT_FORM_ENDPOINT = '/api/contact'
 import styles from './ContactSection.module.css'
 
 /* ── Inlined: SectionHeader ─────────────────────────────── */
-/* Styles live in global.css (.section-header, .section-eyebrow, etc.) */
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
     <div className="section-header">
@@ -25,8 +25,7 @@ function SectionHeader({ eyebrow, title, highlight, subtitle }) {
 }
 
 /* ── Inlined: FormInput ──────────────────────────────────── */
-/* Styles live in ContactSection.module.css (.formGroup, .formLabel, .formField) */
-function FormInput({ id, name, label, type = 'text', value, onChange, placeholder, required = false, rows }) {
+function FormInput({ id, name, label, type = 'text', value, onChange, placeholder, required = false, rows, error }) {
   const isTextarea = type === 'textarea'
   return (
     <div className={styles.formGroup}>
@@ -35,15 +34,22 @@ function FormInput({ id, name, label, type = 'text', value, onChange, placeholde
         <textarea
           id={id} name={name} value={value} onChange={onChange}
           placeholder={placeholder} required={required} rows={rows || 5}
-          className={styles.formField}
+          className={`${styles.formField} ${error ? styles.fieldError : ''}`}
+          aria-describedby={error ? `${id}-error` : undefined}
         />
       ) : (
         <input
           id={id} name={name} type={type} value={value} onChange={onChange}
           placeholder={placeholder} required={required}
           autoComplete={type === 'email' ? 'email' : name}
-          className={styles.formField}
+          className={`${styles.formField} ${error ? styles.fieldError : ''}`}
+          aria-describedby={error ? `${id}-error` : undefined}
         />
+      )}
+      {error && (
+        <span id={`${id}-error`} className={styles.fieldErrorMsg} role="alert">
+          {error}
+        </span>
       )}
     </div>
   )
@@ -113,6 +119,79 @@ const LINKS = [
   },
 ]
 
+/* ── Client-side disposable email domain blocklist ───────── */
+// A curated list of the most common disposable/temp mail domains.
+// The server also validates via Abstract API — this is just a fast first pass.
+const DISPOSABLE_DOMAINS = new Set([
+  'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org',
+  'guerrillamail.biz','guerrillamail.de','guerrillamail.info','grr.la',
+  'spam4.me','trashmail.com','trashmail.me','trashmail.net','trashmail.at',
+  'trashmail.io','trashmail.org','yopmail.com','yopmail.fr','cool.fr.nf',
+  'jetable.fr.nf','nospam.ze.tc','nomail.xl.cx','mega.zik.dj','speed.1s.fr',
+  'courriel.fr.nf','moncourrier.fr.nf','monemail.fr.nf','monmail.fr.nf',
+  'tempmail.com','temp-mail.org','tmpmail.net','tmpmail.org','throwam.com',
+  'throwam.net','dispostable.com','mailnull.com','spamgourmet.com',
+  'maildrop.cc','sharklasers.com','guerrillamailblock.com','grr.la',
+  'guerrillamail.info','spam4.me','fakeinbox.com','fakeinbox.net',
+  'mailnesia.com','spamfree24.org','spamfree24.de','spamfree24.net',
+  'spamfree24.com','spamfree24.eu','discard.email','spamthisplease.com',
+  '10minutemail.com','10minutemail.net','10minutemail.org','10minemail.com',
+  'throwam.com','owlpic.com','tinyurl24.com','tempinbox.com','tempinbox.co.uk',
+  'mailcatch.com','emailondeck.com','getonemail.com','getnada.com',
+  'filzmail.com','mailforspam.com','spamoff.de','binkmail.com','bobmail.info',
+  'chammy.info','devnullmail.com','dingbone.com','fudgemail.com','hailmail.net',
+  'iheartspam.org','jnxjn.com','jourrapide.com','klzlk.com','llogin.com',
+  'lol.ovpn.to','monemail.fr.nf','mt2009.com','mt2014.com','mt2015.com',
+  'pepbot.com','proxymail.eu','rcpt.at','rklips.com','rmqkr.net',
+  'safetymail.info','send22u.info','shiftmail.com','skeefmail.com',
+  'slopsbox.com','smellfear.com','snkmail.com','sofimail.com','sogetthis.com',
+  'spikio.com','spoofmail.de','stuffmail.de','supergreatmail.com',
+  'suremail.info','tafmail.com','teewars.org','teleworm.com','teleworm.us',
+  'tempr.email','thisisnotmyrealemail.com','throam.com','throwam.com',
+  'tradermail.info','trash-mail.at','trash-mail.com','trash-mail.de',
+  'trash-mail.io','trash2009.com','trashdevil.com','trashemail.de',
+  'trashmailer.com','twinmail.de','tyldd.com','uggsrock.com','uroid.com',
+  'veryrealemail.com','wetrainbayarea.com','wetrainbayarea.org',
+  'wh4f.org','whyspam.me','willhackforfood.biz','willselfdestruct.com',
+  'wuzupmail.net','xagloo.com','xemaps.com','xents.com','xmaily.com',
+  'xoxy.net','yapped.net','yeah.net','yep.it','yogamaven.com','yuurok.com',
+  'z1p.biz','za.com','zehnminutenmail.de','zippymail.info','zoemail.net',
+  'zomg.info',
+])
+
+function getEmailDomain(email) {
+  return email.split('@')[1]?.toLowerCase() || ''
+}
+
+/* ── Field-level validators ──────────────────────────────── */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function validateFields({ name, email, message }) {
+  const errs = {}
+  if (!name.trim()) {
+    errs.name = 'Name is required.'
+  } else if (name.trim().length < 2) {
+    errs.name = 'Name must be at least 2 characters.'
+  }
+
+  if (!email.trim()) {
+    errs.email = 'Email address is required.'
+  } else if (!EMAIL_RE.test(email.trim())) {
+    errs.email = 'Please enter a valid email address.'
+  } else if (DISPOSABLE_DOMAINS.has(getEmailDomain(email.trim()))) {
+    errs.email = 'Disposable or temporary email addresses are not accepted. Please use your real email.'
+  }
+
+  if (!message.trim()) {
+    errs.message = 'Message is required.'
+  } else if (message.trim().length < 10) {
+    errs.message = 'Message must be at least 10 characters.'
+  }
+
+  return errs
+}
+
+/* ── Social item ─────────────────────────────────────────── */
 function SocialItem({ id, label, value, href, icon, color }) {
   return (
     <a
@@ -136,30 +215,65 @@ function SocialItem({ id, label, value, href, icon, color }) {
   )
 }
 
+/* ── Main component ──────────────────────────────────────── */
 const INITIAL = { name: '', email: '', message: '' }
 
 export default function ContactSection() {
   const ref = useScrollReveal()
-  const [fields, setFields] = useState(INITIAL)
-  const [status, setStatus] = useState('idle')
+  const [fields, setFields]       = useState(INITIAL)
+  const [fieldErrors, setFieldErrors] = useState({})
+  const [status, setStatus]       = useState('idle')   // idle | loading | success | error
+  const [serverError, setServerError] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFields((prev) => ({ ...prev, [name]: value }))
+    // Clear the error for this field as the user types
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: '' }))
+    }
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setServerError('')
+
+    // ── 1. Client-side validation ──────────────────────────
+    const errs = validateFields(fields)
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs)
+      // Focus the first invalid field for accessibility
+      const firstErrId = Object.keys(errs)[0]
+      document.getElementById(firstErrId)?.focus()
+      return
+    }
+    setFieldErrors({})
+
+    // ── 2. Submit ──────────────────────────────────────────
     setStatus('loading')
     try {
       const res = await fetch(CONTACT_FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({
+          name:    fields.name.trim(),
+          email:   fields.email.trim(),
+          message: fields.message.trim(),
+        }),
       })
-      if (res.ok) { setStatus('success'); setFields(INITIAL) }
-      else throw new Error()
+
+      const data = await res.json().catch(() => ({}))
+
+      if (res.ok) {
+        setStatus('success')
+        setFields(INITIAL)
+      } else {
+        // Server may return a specific error message (e.g. disposable email detected on server)
+        setServerError(data.error || 'Something went wrong. Please try again.')
+        setStatus('error')
+      }
     } catch {
+      setServerError('Network error — please check your connection and try again.')
       setStatus('error')
     }
   }
@@ -216,19 +330,28 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className={styles.form} noValidate>
-                <FormInput id="name" name="name" label="Your Name"
+                <FormInput
+                  id="name" name="name" label="Your Name"
                   value={fields.name} onChange={handleChange}
-                  placeholder="Your full name" required />
-                <FormInput id="email" name="email" label="Email Address" type="email"
+                  placeholder="Your full name" required
+                  error={fieldErrors.name}
+                />
+                <FormInput
+                  id="email" name="email" label="Email Address" type="email"
                   value={fields.email} onChange={handleChange}
-                  placeholder="you@example.com" required />
-                <FormInput id="message" name="message" label="Message" type="textarea"
+                  placeholder="you@example.com" required
+                  error={fieldErrors.email}
+                />
+                <FormInput
+                  id="message" name="message" label="Message" type="textarea"
                   value={fields.message} onChange={handleChange}
-                  placeholder="Tell me about your project or question…" required rows={5} />
+                  placeholder="Tell me about your project or question…" required rows={5}
+                  error={fieldErrors.message}
+                />
 
-                {status === 'error' && (
+                {status === 'error' && serverError && (
                   <p className={styles.errorMsg} role="alert">
-                    Something went wrong. Please try again.
+                    {serverError}
                   </p>
                 )}
 

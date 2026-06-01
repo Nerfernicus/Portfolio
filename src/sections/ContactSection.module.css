@@ -370,3 +370,17 @@
     padding: 40px 24px;
   }
 }
+
+/* ══ Field-level validation styles ══════════════════════════ */
+.fieldError {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18) !important;
+}
+
+.fieldErrorMsg {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+  color: #f87171;
+  line-height: 1.4;
+}
