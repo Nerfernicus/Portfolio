@@ -8,69 +8,102 @@ function PhotoCard({ name, src }) {
 
   return (
     <div
-      className="relative w-full max-w-[320px] mx-auto"
+      className="relative w-full max-w-[320px] mx-auto group"
       style={{ filter: 'drop-shadow(0 0 28px rgba(194,98,10,0.22))' }}
     >
-      {/* Back card */}
+      {/* Back card — animated blue border, same speed & direction as orange */}
       <div
-        className="absolute rounded-[24px] border border-[rgba(194,98,10,0.35)]"
-        style={{
-          top: 16, left: 16, right: -16, bottom: -16,
-          background: 'linear-gradient(145deg, rgba(194,98,10,0.12), rgba(11,24,41,0.9))',
-        }}
+        className="absolute rounded-[26px] overflow-hidden"
+        style={{ top: 16, left: 16, right: -16, bottom: -16, padding: '2px' }}
         aria-hidden="true"
-      />
-
-      {/* Main card */}
-      <div
-        className="relative z-10 rounded-[24px] overflow-hidden border border-[rgba(217,119,6,0.55)] bg-[#0f1e33] aspect-[3/4] transition-all duration-400 group"
-        style={{ boxShadow: '0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(194,98,10,0.08), inset 0 0 40px rgba(194,98,10,0.04)' }}
       >
-        {/* Amber top accent line */}
+        {/* Spinning blue gradient — fades in on hover */}
         <div
-          className="absolute top-0 left-0 right-0 h-[3px] z-30 rounded-t-[24px]"
-          style={{ background: 'linear-gradient(90deg, #c2620a, #f59e0b, transparent 70%)' }}
-        />
-
-        {/* Bottom vignette */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-[38%] pointer-events-none z-20"
-          style={{ background: 'linear-gradient(to top, rgba(194,98,10,0.28) 0%, rgba(11,24,41,0.18) 55%, transparent 100%)' }}
-        />
-
-        {/* Placeholder */}
-        {(!loaded || failed) && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-            <div className="w-[90px] h-[90px] rounded-full border-2 border-dashed border-[#d97706] flex items-center justify-content-center">
-              <span
-                className="text-[2rem] font-bold text-[#d97706] w-full text-center"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {initials}
-              </span>
-            </div>
-            <p className="text-[0.72rem] text-[#4b5e7e] leading-relaxed">
-              Add your photo at<br />
-              <code className="text-[#d97706] text-[0.68rem]">/src/assets/Profile Img.jpg</code>
-            </p>
-          </div>
-        )}
-
-        {!failed && (
-          <img
-            src={src}
-            alt={name}
-            className="w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-[1.03]"
-            style={{ opacity: loaded ? 1 : 0 }}
-            onLoad={() => setLoaded(true)}
-            onError={() => setFailed(true)}
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+          style={{ transition: 'opacity 0.6s ease', borderRadius: '26px', overflow: 'hidden' }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: '-50%', left: '-50%',
+              width: '200%', height: '200%',
+              background: 'conic-gradient(from 0deg, transparent 0deg, transparent 90deg, rgba(96,165,250,0.25) 140deg, #60a5fa 175deg, #93c5fd 195deg, #3b82f6 215deg, rgba(96,165,250,0.25) 260deg, transparent 310deg, transparent 360deg)',
+              animation: 'rotateBorder 2.6s linear infinite',
+            }}
           />
-        )}
+        </div>
+        {/* Inner fill */}
+        <div
+          className="relative rounded-[24px] w-full h-full"
+          style={{ background: 'linear-gradient(145deg, rgba(37,99,235,0.08), rgba(11,24,41,0.9))' }}
+        />
+      </div>
+
+      {/* Animated border shell — 2px padding reveals the spinning gradient as a border */}
+      <div className="relative z-10 rounded-[26px] overflow-hidden" style={{ padding: '2px' }}>
+
+        {/* Spinning conic-gradient border — fades in on hover */}
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+          style={{ transition: 'opacity 0.6s ease', borderRadius: '26px', overflow: 'hidden' }}
+          aria-hidden="true"
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: '-50%', left: '-50%',
+              width: '200%', height: '200%',
+              background: 'conic-gradient(from 0deg, transparent 0deg, transparent 90deg, rgba(245,158,11,0.25) 140deg, #f59e0b 175deg, #fbbf24 195deg, #c2620a 215deg, rgba(245,158,11,0.25) 260deg, transparent 310deg, transparent 360deg)',
+              animation: 'rotateBorder 2.6s linear infinite',
+            }}
+          />
+        </div>
+
+        {/* Main card */}
+        <div
+          className="relative rounded-[24px] overflow-hidden bg-[#0f1e33] aspect-[3/4] transition-all duration-400"
+          style={{ boxShadow: '0 24px 60px rgba(0,0,0,0.55), inset 0 0 40px rgba(194,98,10,0.04)' }}
+        >
+          {/* Bottom vignette */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-[38%] pointer-events-none z-20"
+            style={{ background: 'linear-gradient(to top, rgba(194,98,10,0.28) 0%, rgba(11,24,41,0.18) 55%, transparent 100%)' }}
+          />
+
+          {/* Placeholder */}
+          {(!loaded || failed) && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+              <div className="w-[90px] h-[90px] rounded-full border-2 border-dashed border-[#d97706] flex items-center justify-content-center">
+                <span
+                  className="text-[2rem] font-bold text-[#d97706] w-full text-center"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  {initials}
+                </span>
+              </div>
+              <p className="text-[0.72rem] text-[#4b5e7e] leading-relaxed">
+                Add your photo at<br />
+                <code className="text-[#d97706] text-[0.68rem]">/src/assets/Profile Img.jpg</code>
+              </p>
+            </div>
+          )}
+
+          {!failed && (
+            <img
+              src={src}
+              alt={name}
+              className="w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-[1.03]"
+              style={{ opacity: loaded ? 1 : 0 }}
+              onLoad={() => setLoaded(true)}
+              onError={() => setFailed(true)}
+            />
+          )}
+        </div>
       </div>
 
       {/* Badge */}
       <div
-        className="absolute bottom-4 -right-4 bg-[#2563eb] text-white text-[0.68rem] font-bold tracking-[0.1em] px-[14px] py-[6px] rounded-full whitespace-nowrap z-20"
+        className="absolute bottom-5 -right-4 bg-[#2563eb] text-white text-[0.68rem] font-bold tracking-[0.1em] px-[14px] py-[6px] rounded-full whitespace-nowrap z-20"
         style={{ boxShadow: '0 4px 16px rgba(37,99,235,0.45)' }}
       >
         BSIT · PLV
@@ -204,7 +237,7 @@ export default function HeroSection() {
 
         {/* RIGHT: Media column */}
         <div className="flex flex-col items-center justify-center max-[860px]:order-first">
-          <div className="flex flex-col gap-4 w-full max-[860px]:max-w-[260px] max-[860px]:mx-auto max-[480px]:max-w-[220px]">
+          <div className="flex flex-col gap-7 w-full max-[860px]:max-w-[260px] max-[860px]:mx-auto max-[480px]:max-w-[220px]">
             <PhotoCard name={PERSONAL.name} src={PERSONAL.profileImg} />
             <InfoStrip />
           </div>

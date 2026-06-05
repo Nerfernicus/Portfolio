@@ -87,6 +87,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rotateBorder { to { transform: rotate(360deg); } }
 
 /* ── Named animation classes ── */
 .animate-nav-pulse  { animation: navPulse 2.5s ease-in-out infinite; }
