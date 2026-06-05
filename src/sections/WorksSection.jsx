@@ -53,7 +53,7 @@ function ProjectCard({ project }) {
 
         {/* Spinning orange conic-gradient border */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none"
+          className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 pointer-events-none"
           style={{ transition: 'opacity 0.6s ease', borderRadius: '16px', overflow: 'hidden' }}
           aria-hidden="true"
         >
@@ -69,7 +69,7 @@ function ProjectCard({ project }) {
         </div>
 
         {/* Card */}
-        <div className="bg-[#0b1829] rounded-[14px] overflow-hidden flex flex-col group-hover:shadow-[0_24px_56px_rgba(0,0,0,0.5)]">
+        <div className="relative z-10 bg-[#0b1829] rounded-[14px] overflow-hidden flex flex-col group-hover:shadow-[0_24px_56px_rgba(0,0,0,0.5)]">
 
           {/* Image */}
           <div className="w-full aspect-video overflow-hidden bg-[#040b18]">
