@@ -1,55 +1,37 @@
-import React, { useState } from 'react'
+import React from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
-// Vercel serverless function endpoint (api/contact.js → /api/contact)
-const CONTACT_FORM_ENDPOINT = '/api/contact'
-import styles from './ContactSection.module.css'
 
-/* ── Inlined: SectionHeader ─────────────────────────────── */
+/* ── SectionHeader ───────────────────────────────────────── */
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="section-header">
+    <div className="text-center mb-12">
       {eyebrow && (
-        <p className="section-eyebrow">
-          <span className="section-line" />
+        <p className="inline-flex items-center justify-center gap-3.5 text-[0.73rem] font-bold tracking-[0.18em] uppercase text-[#60a5fa] mb-4">
+          <span className="block w-10 h-px" style={{ background: 'linear-gradient(90deg, transparent, #d97706, transparent)' }} />
           {eyebrow}
-          <span className="section-line" />
+          <span className="block w-10 h-px" style={{ background: 'linear-gradient(90deg, transparent, #d97706, transparent)' }} />
         </p>
       )}
-      <h2 className="section-title">
+      <h2
+        className="font-bold text-[#eef2ff] tracking-tight mb-4"
+        style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.85rem, 4vw, 3.1rem)' }}
+      >
         {title}{' '}
-        {highlight && <span className="gradient-text">{highlight}</span>}
+        {highlight && (
+          <span style={{
+            background: 'linear-gradient(135deg, #f59e0b 0%, #c2620a 60%, #a84f08 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+          }}>
+            {highlight}
+          </span>
+        )}
       </h2>
-      {subtitle && <p className="section-subtitle">{subtitle}</p>}
-    </div>
-  )
-}
-
-/* ── Inlined: FormInput ──────────────────────────────────── */
-function FormInput({ id, name, label, type = 'text', value, onChange, placeholder, required = false, rows, error }) {
-  const isTextarea = type === 'textarea'
-  return (
-    <div className={styles.formGroup}>
-      <label htmlFor={id} className={styles.formLabel}>{label}</label>
-      {isTextarea ? (
-        <textarea
-          id={id} name={name} value={value} onChange={onChange}
-          placeholder={placeholder} required={required} rows={rows || 5}
-          className={`${styles.formField} ${error ? styles.fieldError : ''}`}
-          aria-describedby={error ? `${id}-error` : undefined}
-        />
-      ) : (
-        <input
-          id={id} name={name} type={type} value={value} onChange={onChange}
-          placeholder={placeholder} required={required}
-          autoComplete={type === 'email' ? 'email' : name}
-          className={`${styles.formField} ${error ? styles.fieldError : ''}`}
-          aria-describedby={error ? `${id}-error` : undefined}
-        />
-      )}
-      {error && (
-        <span id={`${id}-error`} className={styles.fieldErrorMsg} role="alert">
-          {error}
-        </span>
+      {subtitle && (
+        <p className="text-[#94a3b8] max-w-[520px] mx-auto text-base leading-[1.85]">
+          {subtitle}
+        </p>
       )}
     </div>
   )
@@ -61,7 +43,7 @@ const LINKS = [
     id: 'gmail',
     label: 'Gmail',
     value: 'raphaeldelacruz0909@gmail.com',
-    href: 'mailto:raphaeldelacruz0909@gmail.com',
+    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=raphaeldelacruz0909@gmail.com',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
         <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
@@ -72,8 +54,8 @@ const LINKS = [
   {
     id: 'github',
     label: 'GitHub',
-    value: 'github.com/your-username',
-    href: 'https://github.com/your-username',
+    value: 'github.com/Nerfernicus',
+    href: 'https://github.com/Nerfernicus',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
@@ -119,96 +101,39 @@ const LINKS = [
   },
 ]
 
-/* ── Client-side disposable email domain blocklist ───────── */
-// A curated list of the most common disposable/temp mail domains.
-// The server also validates via Abstract API — this is just a fast first pass.
-const DISPOSABLE_DOMAINS = new Set([
-  'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org',
-  'guerrillamail.biz','guerrillamail.de','guerrillamail.info','grr.la',
-  'spam4.me','trashmail.com','trashmail.me','trashmail.net','trashmail.at',
-  'trashmail.io','trashmail.org','yopmail.com','yopmail.fr','cool.fr.nf',
-  'jetable.fr.nf','nospam.ze.tc','nomail.xl.cx','mega.zik.dj','speed.1s.fr',
-  'courriel.fr.nf','moncourrier.fr.nf','monemail.fr.nf','monmail.fr.nf',
-  'tempmail.com','temp-mail.org','tmpmail.net','tmpmail.org','throwam.com',
-  'throwam.net','dispostable.com','mailnull.com','spamgourmet.com',
-  'maildrop.cc','sharklasers.com','guerrillamailblock.com','grr.la',
-  'guerrillamail.info','spam4.me','fakeinbox.com','fakeinbox.net',
-  'mailnesia.com','spamfree24.org','spamfree24.de','spamfree24.net',
-  'spamfree24.com','spamfree24.eu','discard.email','spamthisplease.com',
-  '10minutemail.com','10minutemail.net','10minutemail.org','10minemail.com',
-  'throwam.com','owlpic.com','tinyurl24.com','tempinbox.com','tempinbox.co.uk',
-  'mailcatch.com','emailondeck.com','getonemail.com','getnada.com',
-  'filzmail.com','mailforspam.com','spamoff.de','binkmail.com','bobmail.info',
-  'chammy.info','devnullmail.com','dingbone.com','fudgemail.com','hailmail.net',
-  'iheartspam.org','jnxjn.com','jourrapide.com','klzlk.com','llogin.com',
-  'lol.ovpn.to','monemail.fr.nf','mt2009.com','mt2014.com','mt2015.com',
-  'pepbot.com','proxymail.eu','rcpt.at','rklips.com','rmqkr.net',
-  'safetymail.info','send22u.info','shiftmail.com','skeefmail.com',
-  'slopsbox.com','smellfear.com','snkmail.com','sofimail.com','sogetthis.com',
-  'spikio.com','spoofmail.de','stuffmail.de','supergreatmail.com',
-  'suremail.info','tafmail.com','teewars.org','teleworm.com','teleworm.us',
-  'tempr.email','thisisnotmyrealemail.com','throam.com','throwam.com',
-  'tradermail.info','trash-mail.at','trash-mail.com','trash-mail.de',
-  'trash-mail.io','trash2009.com','trashdevil.com','trashemail.de',
-  'trashmailer.com','twinmail.de','tyldd.com','uggsrock.com','uroid.com',
-  'veryrealemail.com','wetrainbayarea.com','wetrainbayarea.org',
-  'wh4f.org','whyspam.me','willhackforfood.biz','willselfdestruct.com',
-  'wuzupmail.net','xagloo.com','xemaps.com','xents.com','xmaily.com',
-  'xoxy.net','yapped.net','yeah.net','yep.it','yogamaven.com','yuurok.com',
-  'z1p.biz','za.com','zehnminutenmail.de','zippymail.info','zoemail.net',
-  'zomg.info',
-])
-
-function getEmailDomain(email) {
-  return email.split('@')[1]?.toLowerCase() || ''
-}
-
-/* ── Field-level validators ──────────────────────────────── */
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-
-function validateFields({ name, email, message }) {
-  const errs = {}
-  if (!name.trim()) {
-    errs.name = 'Name is required.'
-  } else if (name.trim().length < 2) {
-    errs.name = 'Name must be at least 2 characters.'
-  }
-
-  if (!email.trim()) {
-    errs.email = 'Email address is required.'
-  } else if (!EMAIL_RE.test(email.trim())) {
-    errs.email = 'Please enter a valid email address.'
-  } else if (DISPOSABLE_DOMAINS.has(getEmailDomain(email.trim()))) {
-    errs.email = 'Disposable or temporary email addresses are not accepted. Please use your real email.'
-  }
-
-  if (!message.trim()) {
-    errs.message = 'Message is required.'
-  } else if (message.trim().length < 10) {
-    errs.message = 'Message must be at least 10 characters.'
-  }
-
-  return errs
-}
-
 /* ── Social item ─────────────────────────────────────────── */
-function SocialItem({ id, label, value, href, icon, color }) {
+function SocialItem({ label, value, href, icon, color }) {
   return (
     <a
       href={href}
-      target={id !== 'phone' && id !== 'gmail' ? '_blank' : undefined}
+      target="_blank"
       rel="noopener noreferrer"
-      className={styles.socialItem}
+      className="flex items-center gap-3 px-4 py-[13px] max-[480px]:px-3 max-[480px]:py-2.5 max-[480px]:gap-2.5 rounded-[10px] bg-[rgba(255,255,255,0.09)] border border-[rgba(255,255,255,0.13)] transition-all duration-200 hover:bg-[rgba(255,255,255,0.16)] hover:translate-x-1 group"
       aria-label={`${label}: ${value}`}
     >
-      <div className={styles.socialIcon} style={{ background: color }}>
+      {/* Icon */}
+      <div
+        className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-white"
+        style={{ background: color }}
+      >
         {icon}
       </div>
-      <div className={styles.socialText}>
-        <span className={styles.socialLabel}>{label}</span>
-        <span className={styles.socialValue}>{value}</span>
+
+      {/* Text */}
+      <div className="flex-1 flex flex-col gap-px min-w-0">
+        <span className="text-[0.61rem] font-bold tracking-[0.1em] uppercase text-[rgba(255,255,255,0.55)]">
+          {label}
+        </span>
+        <span className="text-[0.82rem] max-[480px]:text-[0.72rem] font-medium text-[rgba(255,255,255,0.95)] whitespace-nowrap overflow-hidden text-ellipsis">
+          {value}
+        </span>
       </div>
-      <svg className={styles.socialArrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="14" height="14">
+
+      {/* Arrow */}
+      <svg
+        className="text-[rgba(255,255,255,0.45)] flex-shrink-0 transition-all duration-200 group-hover:text-[rgba(255,255,255,0.9)] group-hover:translate-x-1"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="14" height="14"
+      >
         <path d="M5 12h14M12 5l7 7-7 7"/>
       </svg>
     </a>
@@ -216,73 +141,37 @@ function SocialItem({ id, label, value, href, icon, color }) {
 }
 
 /* ── Main component ──────────────────────────────────────── */
-const INITIAL = { name: '', email: '', message: '' }
-
 export default function ContactSection() {
   const ref = useScrollReveal()
-  const [fields, setFields]       = useState(INITIAL)
-  const [fieldErrors, setFieldErrors] = useState({})
-  const [status, setStatus]       = useState('idle')   // idle | loading | success | error
-  const [serverError, setServerError] = useState('')
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFields((prev) => ({ ...prev, [name]: value }))
-    // Clear the error for this field as the user types
-    if (fieldErrors[name]) {
-      setFieldErrors((prev) => ({ ...prev, [name]: '' }))
-    }
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setServerError('')
-
-    // ── 1. Client-side validation ──────────────────────────
-    const errs = validateFields(fields)
-    if (Object.keys(errs).length > 0) {
-      setFieldErrors(errs)
-      // Focus the first invalid field for accessibility
-      const firstErrId = Object.keys(errs)[0]
-      document.getElementById(firstErrId)?.focus()
-      return
-    }
-    setFieldErrors({})
-
-    // ── 2. Submit ──────────────────────────────────────────
-    setStatus('loading')
-    try {
-      const res = await fetch(CONTACT_FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name:    fields.name.trim(),
-          email:   fields.email.trim(),
-          message: fields.message.trim(),
-        }),
-      })
-
-      const data = await res.json().catch(() => ({}))
-
-      if (res.ok) {
-        setStatus('success')
-        setFields(INITIAL)
-      } else {
-        // Server may return a specific error message (e.g. disposable email detected on server)
-        setServerError(data.error || 'Something went wrong. Please try again.')
-        setStatus('error')
-      }
-    } catch {
-      setServerError('Network error — please check your connection and try again.')
-      setStatus('error')
-    }
-  }
 
   return (
-    <section id="contact" className={styles.section} ref={ref}>
-      <div className={styles.bgGlow} aria-hidden="true" />
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-[#040b18]"
+      style={{ padding: '128px 0 96px' }}
+      ref={ref}
+    >
+      {/* Top separator */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px opacity-45"
+        style={{ background: 'linear-gradient(90deg, transparent, #d97706, transparent)' }}
+      />
 
-      <div className="container">
+      {/* Background glow */}
+      <div
+        className="absolute pointer-events-none hidden md:block"
+        style={{
+          bottom: -100,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 700,
+          height: 400,
+          background: 'radial-gradient(ellipse, rgba(194,98,10,0.08) 0%, transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="w-full max-w-[1140px] mx-auto px-8 max-md:px-5 max-[480px]:px-4 relative z-10">
         <SectionHeader
           eyebrow="Get In Touch"
           title="Let's Work"
@@ -290,80 +179,42 @@ export default function ContactSection() {
           subtitle="Have a question or want to collaborate? I'd love to hear from you."
         />
 
-        <div className={styles.layout}>
+        {/* Centered card */}
+        <div className="flex justify-center">
+          <div
+            className="relative rounded-[24px] overflow-hidden flex flex-col w-full max-w-[560px]"
+            style={{
+              background: 'linear-gradient(145deg, #1e3a8a, #1e40af, #1d4ed8)',
+              border: '1px solid rgba(255,255,255,0.06)',
+              padding: '36px 32px',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
+            }}
+          >
+            {/* Amber top accent */}
+            <div
+              className="absolute top-0 left-0 right-0 h-[3px] rounded-t-[24px] z-10"
+              style={{ background: 'linear-gradient(90deg, #c2620a, #f59e0b)' }}
+            />
 
-          {/* ── Left: Connect With Me card ────────────────── */}
-          <div className={styles.infoCol}>
-            <div className={styles.infoCard}>
-              <div className={styles.infoDecor} aria-hidden="true">
-                <div className={styles.decorCircle1} />
-                <div className={styles.decorCircle2} />
-              </div>
-              <p className={styles.infoCardTitle}>Connect With Me</p>
-              <div className={styles.socialList}>
-                {LINKS.map((link) => (
-                  <SocialItem key={link.id} {...link} />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* ── Right: Form ───────────────────────────────── */}
-          <div className={styles.formCol}>
-            <div className={styles.formHeader}>
-              <p className={styles.formHeaderTitle}>Contact Information</p>
-              <p className={styles.formHeaderSub}>
-                Fill out the form and I'll get back to you as soon as possible.
-              </p>
+            {/* Decorative circles */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+              <div className="absolute rounded-full bg-[rgba(255,255,255,0.05)]" style={{ bottom: -60, right: -60, width: 220, height: 220 }} />
+              <div className="absolute rounded-full bg-[rgba(255,255,255,0.04)]" style={{ bottom: -20, right: 40, width: 130, height: 130 }} />
             </div>
 
-            {status === 'success' ? (
-              <div className={styles.successCard} role="alert">
-                <div className={styles.successIcon}>✓</div>
-                <h3 className={styles.successTitle}>Message Sent!</h3>
-                <p className={styles.successText}>
-                  Thanks for reaching out. I'll get back to you as soon as possible.
-                </p>
-                <button className={styles.sendAnother} onClick={() => setStatus('idle')}>
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className={styles.form} noValidate>
-                <FormInput
-                  id="name" name="name" label="Your Name"
-                  value={fields.name} onChange={handleChange}
-                  placeholder="Your full name" required
-                  error={fieldErrors.name}
-                />
-                <FormInput
-                  id="email" name="email" label="Email Address" type="email"
-                  value={fields.email} onChange={handleChange}
-                  placeholder="you@example.com" required
-                  error={fieldErrors.email}
-                />
-                <FormInput
-                  id="message" name="message" label="Message" type="textarea"
-                  value={fields.message} onChange={handleChange}
-                  placeholder="Tell me about your project or question…" required rows={5}
-                  error={fieldErrors.message}
-                />
+            <p
+              className="text-[1.25rem] font-bold text-white mb-[22px] relative z-10"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Connect With Me
+            </p>
 
-                {status === 'error' && serverError && (
-                  <p className={styles.errorMsg} role="alert">
-                    {serverError}
-                  </p>
-                )}
-
-                <button type="submit" className={styles.submitBtn} disabled={status === 'loading'}>
-                  {status === 'loading'
-                    ? <><span className={styles.spinner} /> Sending…</>
-                    : <>Send Message →</>}
-                </button>
-              </form>
-            )}
+            <div className="flex flex-col gap-2.5 relative z-10">
+              {LINKS.map((link) => (
+                <SocialItem key={link.id} {...link} />
+              ))}
+            </div>
           </div>
-
         </div>
       </div>
     </section>

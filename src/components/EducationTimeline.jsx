@@ -1,65 +1,80 @@
 import React, { useState } from 'react'
 import { EDUCATION } from '../data/portfolio'
-import styles from './EducationTimeline.module.css'
 
-function EduIcon({ type }) {
-  if (type === 'graduation') return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
-    </svg>
-  )
-  if (type === 'school') return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-    </svg>
-  )
-  if (type === 'pencil') return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-    </svg>
-  )
-  // default: book
+function TimelineItem({ item }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-    </svg>
-  )
-}
-
-function TimelineItem({ item, index, isOpen, onToggle }) {
-  return (
-    <div
-      className={`${styles.item} reveal`}
-      style={{ transitionDelay: `${index * 0.1}s` }}
-    >
-      {/* Timeline line & dot */}
-      <div className={styles.track}>
-        <div className={`${styles.dot} ${isOpen ? styles.dotActive : ''}`}>
-          <EduIcon type={item.icon} />
-        </div>
-        {index < EDUCATION.length - 1 && <div className={styles.line} />}
-      </div>
-
-      {/* Content */}
+    <div style={{ marginBottom: '4px' }}>
       <button
-        className={`${styles.content} ${isOpen ? styles.contentOpen : ''}`}
-        onClick={onToggle}
+        style={{
+          width: '100%',
+          textAlign: 'left',
+          padding: '14px 18px',
+          marginBottom: '14px',
+          borderRadius: '14px',
+          border: isOpen
+            ? '1px solid rgba(194, 98, 10, 0.4)'
+            : isHovered
+              ? '1px solid rgba(194, 98, 10, 0.3)'
+              : '1px solid rgba(59, 130, 246, 0.12)',
+          backgroundColor: isOpen
+            ? 'rgba(194, 98, 10, 0.04)'
+            : isHovered
+              ? '#0b1829'
+              : '#0f1e33',
+          overflow: 'hidden',
+          transition: 'all 0.3s ease',
+          cursor: 'pointer',
+          outline: 'none',
+          fontFamily: 'inherit',
+        }}
+        onClick={() => setIsOpen(v => !v)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         aria-expanded={isOpen}
       >
-        <div className={styles.header}>
-          <div>
-            <p className={styles.school}>{item.school}</p>
-            <p className={styles.period}>{item.period}</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+          <div style={{ flex: 1 }}>
+            <p style={{ fontSize: '0.925rem', fontWeight: 600, color: '#eef2ff', margin: '0 0 3px 0' }}>{item.school}</p>
+            <p style={{ fontSize: '0.76rem', color: '#f59e0b', fontWeight: 600, margin: 0 }}>{item.period}</p>
           </div>
-          <span className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}>›</span>
+          <span
+            style={{
+              fontSize: '1.3rem',
+              color: isOpen ? '#d97706' : '#4b5e7e',
+              lineHeight: 1,
+              flexShrink: 0,
+              transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+              transition: 'all 0.3s ease',
+              display: 'inline-block',
+            }}
+          >
+            ›
+          </span>
         </div>
 
+        {/* Expandable detail */}
         <div
-          className={styles.detail}
-          style={{ maxHeight: isOpen ? '80px' : '0' }}
+          style={{
+            overflow: 'hidden',
+            maxHeight: isOpen ? '120px' : '0',
+            transition: 'max-height 350ms ease-in-out',
+          }}
           aria-hidden={!isOpen}
         >
-          <p>{item.detail}</p>
+          <p style={{
+            fontSize: '0.875rem',
+            color: '#94a3b8',
+            lineHeight: 1.7,
+            paddingTop: '12px',
+            borderTop: '1px solid rgba(59, 130, 246, 0.12)',
+            marginTop: '10px',
+            marginBottom: 0,
+          }}>
+            {item.detail}
+          </p>
         </div>
       </button>
     </div>
@@ -67,19 +82,12 @@ function TimelineItem({ item, index, isOpen, onToggle }) {
 }
 
 export default function EducationTimeline() {
-  const [openId, setOpenId] = useState(null)
-
-  const toggle = (id) => setOpenId((prev) => (prev === id ? null : id))
-
   return (
-    <div className={styles.timeline}>
-      {EDUCATION.map((item, i) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 0, width: '100%' }}>
+      {EDUCATION.map((item) => (
         <TimelineItem
           key={item.id}
           item={item}
-          index={i}
-          isOpen={openId === item.id}
-          onToggle={() => toggle(item.id)}
         />
       ))}
     </div>

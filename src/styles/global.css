@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* ── CSS Variables ───────────────────────────────────────── */
+/* ── CSS Variables (kept for JS-driven inline styles & complex gradients) ── */
 :root {
   --bg-base:        #040b18;
   --bg-surface:     #07111f;
@@ -28,8 +31,7 @@
   --transition:     0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+/* ── Base resets (supplementing Tailwind preflight) ── */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
@@ -45,83 +47,62 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg-base); }
 ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
 
-.container {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
-@media (max-width: 768px) {
-  .container { padding: 0 20px; }
-}
-@media (max-width: 480px) {
-  .container { padding: 0 16px; }
-}
-
-/* Reveal — always visible */
-.reveal { opacity: 1; transform: none; }
-.reveal.visible { opacity: 1; transform: none; }
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--amber-gold) 0%, var(--amber) 60%, #a84f08 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 img { max-width: 100%; display: block; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; }
 a { text-decoration: none; color: inherit; }
 
-/* ── Section headers ─────────────────────────────────────── */
-.section-header {
-  text-align: center;
-  margin-bottom: 48px;
+/* ── Scroll reveal utility ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── Keyframes (can't be expressed in Tailwind alone) ── */
+@keyframes navPulse {
+  0%, 100% { box-shadow: 0 0 8px var(--amber-mid); }
+  50%       { box-shadow: 0 0 20px var(--amber-gold), 0 0 40px var(--amber-glow); }
 }
 
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 16px;
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
+  50%       { box-shadow: 0 0 18px rgba(34, 197, 94, 0.9); }
 }
 
-.section-line {
-  display: block;
-  width: 40px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--amber-mid), transparent);
+@keyframes shimmer {
+  0%   { left: -40%; }
+  100% { left: 110%; }
 }
 
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4vw, 3.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin-bottom: 18px;
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.section-subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  max-width: 520px;
-  margin: 0 auto;
-  line-height: 1.85;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-@media (max-width: 768px) {
-  .section-header {
-    margin-bottom: 36px;
-  }
-  .section-subtitle {
-    font-size: 0.925rem;
-  }
+@keyframes scaleIn {
+  from { transform: scale(0.93); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Named animation classes ── */
+.animate-nav-pulse  { animation: navPulse 2.5s ease-in-out infinite; }
+.animate-pulse-dot  { animation: pulseDot 2s ease-in-out infinite; }
+.animate-fade-in    { animation: fadeIn 0.2s ease; }
+.animate-scale-in   { animation: scaleIn 0.25s ease; }
+.animate-spin-fast  { animation: spin 0.7s linear infinite; }
+
+/* ── Shimmer bar (chip proficiency fill) ── */
+.chip-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -40%; right: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shimmer 2.4s ease-in-out infinite;
+  animation-delay: 0.8s;
 }

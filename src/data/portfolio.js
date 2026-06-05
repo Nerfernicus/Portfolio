@@ -1,6 +1,5 @@
 // CHANGE BRAND — update this to your site/brand name
-export const BRAND_NAME = '~El Builds'
-
+export const BRAND_NAME = 'Raphael Dela Cruz';
 
 export const PERSONAL = {
   name: 'Raphael Dela Cruz',
@@ -56,10 +55,10 @@ export const TECH_STACK = [
 ]
 
 export const EDUCATION = [
-  { id: 1, school: 'Pamantasan ng Lungsod ng Valenzuela', detail: 'Bachelor of Science in Information Technology (Currently Enrolled)', period: '2023 – Present', icon: 'graduation' },
-  { id: 2, school: 'Punturin Senior High School',         detail: 'TVL – ICT Strand',   period: '2021 – 2023', icon: 'school' },
-  { id: 3, school: 'Lawang Bato National High School',    detail: 'Junior High School', period: '2017 – 2021', icon: 'book' },
-  { id: 4, school: 'Lawang Bato Elementary School',       detail: 'Elementary School',  period: '2011 – 2017', icon: 'pencil' },
+  { id: 1, school: 'Pamantasan ng Lungsod ng Valenzuela', detail: 'Bachelor of Science in Information Technology (Currently Enrolled)', period: '2023 – Present', icon: 'graduation'},
+  { id: 2, school: 'Punturin Senior High School',         detail: 'STEM Strand',   period: '2021 – 2023', icon: 'pencil'},
+  { id: 3, school: 'Lawang Bato National High School',    detail: 'Junior High School', period: '2017 – 2021', icon: 'school'},
+  { id: 4, school: 'Lawang Bato Elementary School',       detail: 'Elementary School',  period: '2011 – 2017', icon: 'book' },
 ]
 
 export const PROJECTS = [
