@@ -94,6 +94,7 @@ export const PROJECTS = [
 export const NAV_LINKS = [
   { href: '#home',    label: 'Home'    },
   { href: '#about',   label: 'About'   },
+  { href: '#ojt',     label: 'OJT'     },
   { href: '#stack',   label: 'Stack'   },
   { href: '#works',   label: 'Works'   },
   { href: '#contact', label: 'Contact' },
