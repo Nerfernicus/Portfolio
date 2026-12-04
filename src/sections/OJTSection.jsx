@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import useScrollReveal from '../hooks/useScrollReveal'
 import ImageModal from '../components/ImageModal'
-import { ojtInfo, ojtStats, ojtSkills, ojtWeeks, ojtPhotos } from '../data/ojt'
+import { ojtInfo, ojtSkills, ojtWeeks, ojtPhotos } from '../data/ojt'
 
 function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   return (
-    <div className="text-center mb-12">
+    <div className="text-center mb-14">
       {eyebrow && (
         <p className="inline-flex items-center justify-center gap-3.5 text-[0.73rem] font-bold tracking-[0.18em] uppercase text-[#60a5fa] mb-4">
           <span className="block w-10 h-px" style={{ background: 'linear-gradient(90deg, transparent, #d97706, transparent)' }} />
@@ -36,14 +36,14 @@ function SectionHeader({ eyebrow, title, highlight, subtitle }) {
   )
 }
 
-function SubLabel({ children, tone = 'amber' }) {
+function Label({ children, tone = 'amber' }) {
   const bar = tone === 'amber'
     ? 'linear-gradient(to bottom, #f59e0b, #c2620a)'
     : 'linear-gradient(to bottom, rgba(96,165,250,0.8), rgba(37,99,235,0.4))'
   return (
     <div className="flex items-center gap-2.5 mb-6">
       <span className="block w-[3px] h-4 rounded-full" style={{ background: bar }} />
-      <h3 className={`text-[0.72rem] uppercase tracking-[0.18em] font-bold ${tone === 'amber' ? 'text-[#f59e0b]' : 'text-[#60a5fa]'}`}>
+      <h3 className={`text-[0.72rem] uppercase tracking-[0.18em] font-bold ${tone === 'amber' ? 'text-[#f59e0b]' : 'text-[#4b5e7e]'}`}>
         {children}
       </h3>
     </div>
@@ -59,182 +59,167 @@ function CameraIcon() {
   )
 }
 
-function PhotoCarousel({ onOpen }) {
-  const trackRef = useRef(null)
-  const [active, setActive] = useState(0)
-
-  const goTo = useCallback((index) => {
-    const track = trackRef.current
-    if (!track) return
-    const i = Math.max(0, Math.min(ojtPhotos.length - 1, index))
-    const slide = track.children[i]
-    if (slide) {
-      track.scrollTo({
-        left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2,
-        behavior: 'smooth',
-      })
-    }
-  }, [])
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const center = track.scrollLeft + track.clientWidth / 2
-        let best = 0
-        let bestDist = Infinity
-        Array.from(track.children).forEach((child, i) => {
-          const dist = Math.abs(child.offsetLeft + child.clientWidth / 2 - center)
-          if (dist < bestDist) { bestDist = dist; best = i }
-        })
-        setActive(best)
-      })
-    }
-    track.addEventListener('scroll', onScroll, { passive: true })
-    return () => { track.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
-  }, [])
-
-  const onKeyDown = (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1) }
-    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(active - 1) }
-  }
-
-  const navBtn = 'absolute top-[42%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0b1829] border border-[rgba(59,130,246,0.12)] text-[#94a3b8] text-xl flex items-center justify-center transition-all duration-300 hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] disabled:opacity-30 disabled:pointer-events-none max-md:hidden'
+/* ── Weekly progress item — same look as the About → Education timeline ── */
+function WeekItem({ week }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <div>
-      <div
-        className="relative outline-none"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="OJT photo documentation"
-        tabIndex={0}
-        onKeyDown={onKeyDown}
+    <div className="mb-3.5">
+      <button
+        type="button"
+        className="w-full text-left rounded-[14px] overflow-hidden outline-none"
+        style={{
+          padding: '14px 18px',
+          border: isOpen
+            ? '1px solid rgba(194, 98, 10, 0.4)'
+            : isHovered
+              ? '1px solid rgba(194, 98, 10, 0.3)'
+              : '1px solid rgba(59, 130, 246, 0.12)',
+          backgroundColor: isOpen ? 'rgba(194, 98, 10, 0.04)' : isHovered ? '#0b1829' : '#0f1e33',
+          transition: 'all 0.3s ease',
+          fontFamily: 'inherit',
+        }}
+        onClick={() => setIsOpen((v) => !v)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        aria-expanded={isOpen}
       >
-        <button type="button" className={`${navBtn} left-2`} onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous photo">‹</button>
-        <button type="button" className={`${navBtn} right-2`} onClick={() => goTo(active + 1)} disabled={active === ojtPhotos.length - 1} aria-label="Next photo">›</button>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1">
+            <p className="text-[0.925rem] font-semibold text-[#eef2ff] mb-[3px]">
+              Week {week.week} · {week.title}
+            </p>
+            <p className="text-[0.76rem] font-semibold text-[#f59e0b]">{week.range}</p>
+          </div>
+          <span
+            className="inline-block text-[1.3rem] leading-none shrink-0"
+            style={{
+              color: isOpen ? '#d97706' : '#4b5e7e',
+              transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+              transition: 'all 0.3s ease',
+            }}
+            aria-hidden="true"
+          >
+            ›
+          </span>
+        </div>
 
         <div
-          ref={trackRef}
-          className="flex gap-5 overflow-x-auto snap-x snap-mandatory py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          style={{ paddingInline: 'calc(50% - min(230px, 39vw))', WebkitOverflowScrolling: 'touch' }}
+          className="overflow-hidden"
+          style={{ maxHeight: isOpen ? '420px' : '0', transition: 'max-height 350ms ease-in-out' }}
+          aria-hidden={!isOpen}
         >
-          {ojtPhotos.map((photo, i) => {
-            const isActive = i === active
-            return (
-              <figure
-                key={i}
-                className={`m-0 shrink-0 snap-center rounded-[16px] overflow-hidden border bg-[#0b1829] transition-all duration-500 ${
-                  isActive
-                    ? 'border-[rgba(194,98,10,0.45)] opacity-100 scale-100 shadow-[0_24px_56px_rgba(0,0,0,0.5)]'
-                    : 'border-[rgba(59,130,246,0.12)] opacity-55 scale-[0.94]'
-                }`}
-                style={{ width: 'min(460px, 78vw)' }}
-                aria-label={`Photo ${i + 1} of ${ojtPhotos.length}`}
-              >
-                {photo.src ? (
-                  <button
-                    type="button"
-                    className="block w-full aspect-[16/10] overflow-hidden bg-[#040b18] cursor-zoom-in"
-                    onClick={() => onOpen({ src: photo.src, alt: photo.caption })}
-                    aria-label={`Enlarge: ${photo.caption}`}
-                  >
-                    <img src={photo.src} alt={photo.caption} loading="lazy" className="w-full h-full object-cover" />
-                  </button>
-                ) : (
-                  <div
-                    className="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2.5 text-[#4b5e7e] border-b border-dashed border-[rgba(59,130,246,0.18)]"
-                    style={{ background: 'repeating-linear-gradient(45deg, #07111f 0 14px, #0a1626 14px 28px)' }}
-                  >
-                    <CameraIcon />
-                    <span className="text-[0.72rem] uppercase tracking-[0.18em] font-bold">Photo {i + 1}</span>
-                  </div>
-                )}
-                <figcaption className="px-5 py-4 text-[0.9rem] text-[#94a3b8] flex items-center gap-2.5">
-                  <span className="text-[0.7rem] font-bold text-[#f59e0b] tracking-[0.1em]">{String(i + 1).padStart(2, '0')}</span>
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            )
-          })}
+          <ul className="flex flex-col gap-2 pt-3 mt-2.5 border-t border-[rgba(59,130,246,0.12)]">
+            {week.highlights.map((h) => (
+              <li key={h} className="flex gap-3 text-[0.875rem] text-[#94a3b8] leading-[1.7]">
+                <span className="mt-[10px] block w-1.5 h-1.5 rounded-full bg-[#d97706] shrink-0" aria-hidden="true" />
+                {h}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </button>
+    </div>
+  )
+}
 
-      <div className="flex justify-center gap-2 mt-5">
-        {ojtPhotos.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-label={`Go to photo ${i + 1}`}
-            aria-current={i === active}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === active ? 'w-7 bg-[#d97706]' : 'w-2 bg-[rgba(59,130,246,0.25)] hover:bg-[rgba(59,130,246,0.5)]'
-            }`}
-          />
-        ))}
+/* ── Photo carousel: continuous, seamless auto-scroll ── */
+function PhotoCard({ photo, index, onOpen, hidden }) {
+  return (
+    <figure
+      className="m-0 mr-5 shrink-0 rounded-[16px] overflow-hidden border border-[rgba(59,130,246,0.12)] bg-[#0b1829] transition-colors duration-300 hover:border-[rgba(194,98,10,0.45)]"
+      style={{ width: 'min(380px, 72vw)' }}
+      aria-hidden={hidden || undefined}
+    >
+      {photo.src ? (
+        <button
+          type="button"
+          className="block w-full aspect-[16/10] overflow-hidden bg-[#040b18] cursor-zoom-in"
+          onClick={() => onOpen({ src: photo.src, alt: photo.caption })}
+          tabIndex={hidden ? -1 : 0}
+          aria-label={`Enlarge: ${photo.caption}`}
+        >
+          <img src={photo.src} alt={hidden ? '' : photo.caption} loading="lazy" draggable="false" className="w-full h-full object-cover" />
+        </button>
+      ) : (
+        <div
+          className="w-full aspect-[16/10] flex flex-col items-center justify-center gap-2.5 text-[#4b5e7e] border-b border-dashed border-[rgba(59,130,246,0.18)]"
+          style={{ background: 'repeating-linear-gradient(45deg, #07111f 0 14px, #0a1626 14px 28px)' }}
+        >
+          <CameraIcon />
+          <span className="text-[0.72rem] uppercase tracking-[0.18em] font-bold">Photo {index + 1}</span>
+        </div>
+      )}
+      <figcaption className="px-5 py-3.5 text-[0.88rem] text-[#94a3b8] flex items-center gap-2.5">
+        <span className="text-[0.7rem] font-bold text-[#f59e0b] tracking-[0.1em]">{String(index + 1).padStart(2, '0')}</span>
+        {photo.caption}
+      </figcaption>
+    </figure>
+  )
+}
+
+function PhotoCarousel({ onOpen }) {
+  const [paused, setPaused] = useState(false)
+  // Roughly 6s per photo keeps the movement calm
+  const duration = `${ojtPhotos.length * 6}s`
+
+  return (
+    <div
+      className="relative"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="OJT photo documentation"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <style>{`
+        @keyframes ojtMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .ojt-track { animation: ojtMarquee var(--ojt-duration) linear infinite; will-change: transform; }
+        @media (prefers-reduced-motion: reduce) {
+          .ojt-viewport { overflow-x: auto !important; }
+          .ojt-track { animation: none; }
+        }
+      `}</style>
+
+      {/* Edge fade */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 max-md:w-8 z-10" style={{ background: 'linear-gradient(90deg, #07111f, transparent)' }} aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 max-md:w-8 z-10" style={{ background: 'linear-gradient(270deg, #07111f, transparent)' }} aria-hidden="true" />
+
+      <div className="ojt-viewport overflow-hidden py-3">
+        <div
+          className="ojt-track flex w-max"
+          style={{ '--ojt-duration': duration, animationPlayState: paused ? 'paused' : 'running' }}
+        >
+          {ojtPhotos.map((p, i) => (
+            <PhotoCard key={`a-${i}`} photo={p} index={i} onOpen={onOpen} />
+          ))}
+          {/* duplicate set → seamless loop */}
+          {ojtPhotos.map((p, i) => (
+            <PhotoCard key={`b-${i}`} photo={p} index={i} onOpen={onOpen} hidden />
+          ))}
+        </div>
       </div>
     </div>
   )
 }
 
-function WeekItem({ week, open, onToggle }) {
-  return (
-    <li className="relative pl-8 max-[480px]:pl-6">
-      {/* timeline dot */}
-      <span
-        className={`absolute left-0 top-[22px] w-[11px] h-[11px] -translate-x-1/2 rounded-full border-2 transition-all duration-300 ${
-          open ? 'bg-[#f59e0b] border-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.6)]' : 'bg-[#040b18] border-[#d97706]'
-        }`}
-        aria-hidden="true"
-      />
-      <div
-        className={`rounded-[14px] border bg-[#0b1829] transition-colors duration-300 ${
-          open ? 'border-[rgba(194,98,10,0.4)]' : 'border-[rgba(59,130,246,0.12)] hover:border-[rgba(59,130,246,0.38)]'
-        }`}
-      >
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={open}
-          className="w-full flex items-center gap-4 px-5 py-4 text-left max-[480px]:px-4 max-[480px]:gap-3"
-        >
-          <span className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#f59e0b] whitespace-nowrap">
-            Week {week.week}
-          </span>
-          <span className="flex-1 text-[0.98rem] font-semibold text-[#eef2ff]" style={{ fontFamily: 'var(--font-display)' }}>
-            {week.title}
-          </span>
-          <span className="text-[0.75rem] text-[#4b5e7e] whitespace-nowrap max-[600px]:hidden">{week.range}</span>
-          <span className={`text-[#94a3b8] text-lg leading-none transition-transform duration-300 ${open ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
-        </button>
-
-        <div className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-          <div className="overflow-hidden">
-            <p className="hidden max-[600px]:block px-5 max-[480px]:px-4 -mt-1 mb-2 text-[0.75rem] text-[#4b5e7e]">{week.range}</p>
-            <ul className="px-5 pb-5 max-[480px]:px-4 flex flex-col gap-2.5">
-              {week.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-[0.875rem] text-[#94a3b8] leading-[1.75]">
-                  <span className="mt-[11px] block w-1.5 h-1.5 rounded-full bg-[#d97706] shrink-0" aria-hidden="true" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </li>
-  )
-}
-
 export default function OJTSection() {
   const ref = useScrollReveal()
-  const [openWeek, setOpenWeek] = useState(0)
   const [modalImage, setModalImage] = useState(null)
   const closeModal = useCallback(() => setModalImage(null), [])
+
+  const overview = [
+    ['Company', ojtInfo.company],
+    ['Department', ojtInfo.department],
+    ['Role', ojtInfo.role],
+    ['Duration', ojtInfo.period],
+    ['Location', ojtInfo.location],
+  ]
 
   return (
     <section id="ojt" className="relative overflow-hidden bg-[#07111f]" style={{ padding: '88px 0' }} ref={ref}>
@@ -263,52 +248,9 @@ export default function OJTSection() {
           subtitle={ojtInfo.intro}
         />
 
-        {/* Info chips */}
-        <ul className="flex flex-wrap justify-center gap-2.5 mb-10">
-          {[
-            ['Company', ojtInfo.company],
-            ['Department', ojtInfo.department],
-            ['Role', ojtInfo.role],
-            ['Duration', ojtInfo.period],
-            ['Location', ojtInfo.location],
-          ].map(([label, value]) => (
-            <li
-              key={label}
-              className="text-[0.8rem] px-4 py-2 rounded-full border border-[rgba(59,130,246,0.12)] bg-[#0b1829] text-[#eef2ff]"
-            >
-              <span className="text-[#4b5e7e] mr-2 uppercase text-[0.66rem] tracking-[0.12em] font-bold">{label}</span>
-              {value}
-            </li>
-          ))}
-        </ul>
-
-        {/* Stats */}
-        <div className="grid grid-cols-4 gap-4 mb-16 max-[720px]:grid-cols-2">
-          {ojtStats.map((s) => (
-            <div
-              key={s.label}
-              className="rounded-[14px] border border-[rgba(59,130,246,0.12)] bg-[#0b1829] py-6 px-4 text-center transition-colors duration-300 hover:border-[rgba(194,98,10,0.35)]"
-            >
-              <strong
-                className="block text-[2rem] leading-none mb-2"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  background: 'linear-gradient(135deg, #f59e0b 0%, #c2620a 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                {s.value}
-              </strong>
-              <span className="text-[0.78rem] text-[#94a3b8] tracking-[0.04em]">{s.label}</span>
-            </div>
-          ))}
-        </div>
-
         {/* Skills */}
-        <SubLabel>What I Worked On</SubLabel>
-        <div className="grid grid-cols-3 gap-5 mb-16 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
+        <Label>What I Worked On</Label>
+        <div className="grid grid-cols-3 gap-5 mb-20 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
           {ojtSkills.map((group) => (
             <article
               key={group.title}
@@ -334,22 +276,60 @@ export default function OJTSection() {
           ))}
         </div>
 
-        {/* Photo documentation */}
-        <SubLabel tone="blue">Photo Documentation</SubLabel>
-        <div className="mb-16 -mx-8 max-md:-mx-5 max-[480px]:-mx-4">
-          <PhotoCarousel onOpen={setModalImage} />
+        {/* Weekly Progress — built like the About section (card left, timeline right) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-20">
+          {/* Left: Overview card */}
+          <div
+            className="relative rounded-[24px] overflow-hidden border border-[rgba(59,130,246,0.12)] p-9 max-[480px]:p-6 transition-all duration-300 hover:border-[rgba(194,98,10,0.35)] group md:sticky md:top-28"
+            style={{ background: 'linear-gradient(145deg, #08131f 0%, #0b1829 100%)', boxShadow: '0 24px 60px rgba(0,0,0,0.35)' }}
+          >
+            <div
+              className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              style={{ background: 'linear-gradient(90deg, transparent, #d97706 40%, transparent)' }}
+            />
+            <div
+              className="absolute -top-10 -right-10 w-[160px] h-[160px] pointer-events-none opacity-60"
+              style={{ background: 'radial-gradient(circle, rgba(194,98,10,0.1) 0%, transparent 70%)' }}
+            />
+            <div
+              className="absolute -bottom-10 -left-10 w-[140px] h-[140px] pointer-events-none opacity-50"
+              style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%)' }}
+            />
+
+            <div className="relative">
+              <div className="flex items-center gap-2.5 mb-6">
+                <span className="block w-[3px] h-4 rounded-full" style={{ background: 'linear-gradient(to bottom, #f59e0b, #c2620a)' }} />
+                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-[#f59e0b] font-bold">OJT Overview</p>
+              </div>
+
+              <dl className="flex flex-col">
+                {overview.map(([label, value]) => (
+                  <div key={label} className="py-3.5 border-b border-[rgba(59,130,246,0.12)] last:border-b-0 first:pt-0 last:pb-0">
+                    <dt className="text-[0.68rem] uppercase tracking-[0.14em] font-bold text-[#4b5e7e] mb-1">{label}</dt>
+                    <dd className="text-[0.95rem] text-[#eef2ff] leading-[1.6]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          {/* Right: Weekly progress timeline */}
+          <div className="md:border-l md:border-[rgba(59,130,246,0.15)] md:pl-10 w-full max-[900px]:border-l-0 max-[900px]:border-t max-[900px]:border-[rgba(59,130,246,0.12)] max-[900px]:pt-10 max-[480px]:pt-8">
+            <Label tone="blue">Weekly Progress</Label>
+            <div className="flex flex-col w-full">
+              {ojtWeeks.map((w) => (
+                <WeekItem key={w.week} week={w} />
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Weekly timeline */}
-        <SubLabel>Weekly Progress</SubLabel>
-        <ol
-          className="relative flex flex-col gap-3 ml-[5px] list-none p-0 border-l"
-          style={{ borderImage: 'linear-gradient(to bottom, rgba(217,119,6,0.6), rgba(59,130,246,0.2)) 1' }}
-        >
-          {ojtWeeks.map((w, i) => (
-            <WeekItem key={w.week} week={w} open={openWeek === i} onToggle={() => setOpenWeek(openWeek === i ? -1 : i)} />
-          ))}
-        </ol>
+        {/* Photo documentation — under the weekly progress */}
+        <Label>Photo Documentation</Label>
+      </div>
+
+      <div className="relative z-10">
+        <PhotoCarousel onOpen={setModalImage} />
       </div>
 
       <ImageModal image={modalImage} onClose={closeModal} />
